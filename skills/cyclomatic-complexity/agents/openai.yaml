@@ -1,0 +1,4 @@
+interface:
+  display_name: "Cyclomatic Complexity"
+  short_description: "Record and improve staged code complexity"
+  default_prompt: "Use $cyclomatic-complexity to analyze the staged Python snapshot, record its per-plan report, and address meaningful regressions."

@@ -1,0 +1,53 @@
+{
+  "version": 1,
+  "source_roots": {
+    "codex": "~/.codex/skills (excluding .system)",
+    "claude": "~/.claude/skills"
+  },
+  "agents": {
+    "codex": [
+      "create-plan",
+      "cyclomatic-complexity",
+      "unslop",
+      "vibe"
+    ],
+    "claude": [
+      "autobrowse",
+      "build-review-interface",
+      "cyclomatic-complexity",
+      "deepeval",
+      "error-discovery",
+      "eval-audit",
+      "evals-start",
+      "evaluate-rag",
+      "excel-automation",
+      "figma-use",
+      "find-skills",
+      "generate-synthetic-data",
+      "langfuse",
+      "live-recall",
+      "otel-genai-tracing",
+      "self-hosted-setup",
+      "shl-brand",
+      "team-onboarding",
+      "total-recall",
+      "twg",
+      "twg-agentic-search",
+      "twg-artifacts",
+      "twg-bench-lite",
+      "twg-code-review",
+      "twg-confluence",
+      "twg-context-discovery",
+      "twg-engineering-work",
+      "twg-jira",
+      "twg-jira-resolve-merged-work",
+      "twg-operational-health",
+      "twg-responsibility-routing",
+      "twg-space-creation",
+      "twg-status-rollups",
+      "typesafe-ai",
+      "validate-evaluator",
+      "write-judge-prompt"
+    ]
+  }
+}

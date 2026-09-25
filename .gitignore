@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.DS_Store
+*.swp
+*.tmp
+*.bak
+
+# Generated test and local state
+.coverage
+coverage.xml
+.personal-skills-backups/
+.capture-*/
+.*.capture-backup/

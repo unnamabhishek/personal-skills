@@ -1,0 +1,22 @@
+.PHONY: capture validate check sync update-community test
+
+capture:
+	python3 scripts/skill_sync.py capture
+
+validate:
+	python3 scripts/skill_sync.py validate
+
+check:
+	python3 scripts/skill_sync.py check
+
+sync:
+	git pull --ff-only
+	python3 scripts/skill_sync.py validate
+	python3 scripts/skill_sync.py install
+	python3 scripts/skill_sync.py check
+
+update-community:
+	npx skills update -g -y
+
+test:
+	python3 -m unittest discover -s tests -v
