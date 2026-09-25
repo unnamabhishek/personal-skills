@@ -22,7 +22,7 @@ check-community:
 	python3 scripts/skill_sync.py check-community
 
 update-community:
-	npx skills update -g -y
+	python3 scripts/skill_sync.py update-community
 
 test:
 	python3 -m unittest discover -s tests -v

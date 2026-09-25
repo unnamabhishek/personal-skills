@@ -2,9 +2,9 @@
 
 Snapshot of community skills intentionally downloaded through the cross-agent
 skills installer. Their current contents are captured under `skills/`; this
-file preserves upstream provenance from `~/.agents/.skill-lock.json` as of
-2026-09-25. These projects remain owned and licensed by their upstream authors.
-The machine-readable install set is `inventory/community-skills.json`.
+file summarizes the generated `inventory/community-lock.json` as of 2026-09-25.
+These projects remain owned and licensed by their upstream authors. The editable
+desired install set is `inventory/community-skills.json`.
 
 | Skill | Upstream | Installed folder hash | Purpose/status |
 |---|---|---|---|
@@ -17,13 +17,15 @@ The machine-readable install set is `inventory/community-skills.json`.
 
 ## Maintenance
 
-Install the repository-pinned versions consistently across shared, Codex, and
-Claude directories with `make install-community`. This is the reproducible
-installation path and does not select newer upstream revisions.
+Add or remove entries only in `inventory/community-skills.json`, then run
+`make update-community`. The command installs missing entries, refreshes existing
+entries from upstream, and removes entries deleted from the desired list.
 
-Use the upstream installer to add or update these skills. Afterward, run
-`make capture`, compare `~/.agents/.skill-lock.json` with this table, and commit
-intentional content or hash changes.
+Run `make capture` afterward to snapshot the installed contents and regenerate
+`inventory/community-lock.json`. Community snapshots and the generated lock
+should not be manually edited. Use `make install-community` when you instead
+want to restore the exact versions pinned in the current Git checkout without
+contacting upstream repositories.
 
 Items surfaced by plugins, internal tooling, or generated command adapters are
 not listed here; their lifecycle belongs to the corresponding plugin, tool, or

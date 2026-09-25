@@ -8,7 +8,9 @@ import filecmp
 import hashlib
 import json
 import re
+import shlex
 import shutil
+import subprocess
 import sys
 import tempfile
 from pathlib import Path
@@ -19,6 +21,7 @@ SKILLS_ROOT = REPO_ROOT / "skills"
 CLAUDE_COMMANDS = REPO_ROOT / "commands" / "claude"
 AGENT_MANIFEST = REPO_ROOT / "inventory" / "agent-skills.json"
 COMMUNITY_MANIFEST = REPO_ROOT / "inventory" / "community-skills.json"
+COMMUNITY_LOCK = REPO_ROOT / "inventory" / "community-lock.json"
 SKILL_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 IGNORED_NAMES = {".DS_Store", ".git", ".pytest_cache", "__pycache__"}
 EXCLUDED_CAPTURE_PATHS = (Path("vibe/outputs"),)
@@ -136,6 +139,38 @@ def replace_directory(staged: Path, destination: Path) -> None:
         shutil.rmtree(backup)
 
 
+def build_community_lock(agent_home: Path, staged_skills: Path) -> dict[str, object]:
+    cli_entries: dict[str, object] = {}
+    cli_lock = agent_home / ".agents" / ".skill-lock.json"
+    if cli_lock.is_file():
+        try:
+            raw = json.loads(cli_lock.read_text(encoding="utf-8"))
+            if isinstance(raw.get("skills"), dict):
+                cli_entries = raw["skills"]
+        except (OSError, json.JSONDecodeError):
+            cli_entries = {}
+
+    locked: list[dict[str, object]] = []
+    for desired in community_entries():
+        name = desired["name"]
+        package = staged_skills / name
+        if not (package / "SKILL.md").is_file():
+            raise FileNotFoundError(f"community skill {name!r} is not installed; run make update-community")
+        cli_entry = cli_entries.get(name, {})
+        if not isinstance(cli_entry, dict):
+            cli_entry = {}
+        locked.append(
+            {
+                "name": name,
+                "source": desired["source"],
+                "agents": desired["agents"],
+                "skill_path": cli_entry.get("skillPath", "SKILL.md"),
+                "folder_hash": cli_entry.get("skillFolderHash", tree_digest(package)),
+            }
+        )
+    return {"version": 1, "skills": locked}
+
+
 def capture(agent_home: Path) -> int:
     sources = source_roots(agent_home)
     command_source = agent_home / ".claude" / "commands"
@@ -153,7 +188,9 @@ def capture(agent_home: Path) -> int:
         staged_commands.mkdir(parents=True)
         agents: dict[str, list[str]] = {"codex": [], "claude": []}
         source_hashes: dict[str, str] = {}
-        community = set(community_skill_names())
+        desired_agents = {entry["name"]: entry["agents"] for entry in community_entries()}
+        community = set(desired_agents)
+        retired_community = set(community_lock_names()) - community
         shared_root = agent_home / ".agents" / "skills"
 
         for name in sorted(community):
@@ -168,6 +205,10 @@ def capture(agent_home: Path) -> int:
                     print(f"SKIP (no SKILL.md): {skill}")
                     continue
                 name = skill.name
+                if name in retired_community:
+                    continue
+                if name in community and agent not in desired_agents[name]:
+                    continue
                 digest = tree_digest(skill)
                 if name in community and name in source_hashes:
                     agents[agent].append(name)
@@ -184,7 +225,7 @@ def capture(agent_home: Path) -> int:
                 agents[agent].append(name)
 
         for name in sorted(community & source_hashes.keys()):
-            for agent in agents:
+            for agent in desired_agents[name]:
                 if name not in agents[agent]:
                     agents[agent].append(name)
 
@@ -200,6 +241,12 @@ def capture(agent_home: Path) -> int:
                 print(f"  {finding}", file=sys.stderr)
             return 1
 
+        try:
+            community_lock = build_community_lock(agent_home, staged_skills)
+        except FileNotFoundError as error:
+            print(f"ERROR: {error}", file=sys.stderr)
+            return 1
+
         manifest = {
             "version": 1,
             "source_roots": {
@@ -210,10 +257,13 @@ def capture(agent_home: Path) -> int:
         }
         staged_manifest = stage / "agent-skills.json"
         staged_manifest.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
+        staged_community_lock = stage / "community-lock.json"
+        staged_community_lock.write_text(json.dumps(community_lock, indent=2) + "\n", encoding="utf-8")
         replace_directory(staged_skills, SKILLS_ROOT)
         replace_directory(staged_commands, CLAUDE_COMMANDS)
         AGENT_MANIFEST.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(staged_manifest, AGENT_MANIFEST)
+        shutil.copy2(staged_community_lock, COMMUNITY_LOCK)
 
     unique_count = len(set(agents["codex"] + agents["claude"]))
     print(
@@ -232,18 +282,68 @@ def load_community_manifest() -> dict[str, object]:
     return json.loads(COMMUNITY_MANIFEST.read_text(encoding="utf-8"))
 
 
+def load_community_lock() -> dict[str, object]:
+    return json.loads(COMMUNITY_LOCK.read_text(encoding="utf-8"))
+
+
+def community_entries() -> list[dict[str, object]]:
+    return load_community_manifest()["skills"]
+
+
 def community_skill_names() -> list[str]:
-    manifest = load_community_manifest()
-    return sorted(item["name"] for item in manifest["skills"])
+    return sorted(item["name"] for item in community_entries())
+
+
+def community_lock_names() -> list[str]:
+    return sorted(item["name"] for item in load_community_lock()["skills"])
+
+
+def ordered_agents(agents: list[str]) -> list[str]:
+    return [agent for agent in ("codex", "claude") if agent in agents]
+
+
+def community_manifest_errors(manifest: object) -> list[str]:
+    errors: list[str] = []
+    if not isinstance(manifest, dict):
+        return [f"{COMMUNITY_MANIFEST}: root must be an object"]
+    entries = manifest.get("skills")
+    if not isinstance(entries, list):
+        return [f"{COMMUNITY_MANIFEST}: skills must be a list"]
+
+    names: list[str] = []
+    for entry in entries:
+        if not isinstance(entry, dict) or not isinstance(entry.get("name"), str):
+            errors.append(f"{COMMUNITY_MANIFEST}: every skill needs a string name")
+            continue
+        name = entry["name"]
+        names.append(name)
+        if not SKILL_NAME.fullmatch(name):
+            errors.append(f"{COMMUNITY_MANIFEST}: {name!r} must be lowercase kebab-case")
+        if not isinstance(entry.get("source"), str) or not entry["source"]:
+            errors.append(f"{COMMUNITY_MANIFEST}: {name}.source must be a non-empty string")
+        agents = entry.get("agents")
+        if (
+            not isinstance(agents, list)
+            or not all(isinstance(agent, str) for agent in agents)
+            or agents != ordered_agents(agents)
+            or not agents
+        ):
+            errors.append(
+                f"{COMMUNITY_MANIFEST}: {name}.agents must be an ordered, unique subset of codex/claude"
+            )
+    if names != sorted(set(names)):
+        errors.append(f"{COMMUNITY_MANIFEST}: skills must be sorted and unique")
+    return errors
 
 
 def validate() -> list[str]:
-    missing_manifests = [path for path in (AGENT_MANIFEST, COMMUNITY_MANIFEST) if not path.is_file()]
+    missing_manifests = [path for path in (AGENT_MANIFEST, COMMUNITY_MANIFEST, COMMUNITY_LOCK) if not path.is_file()]
     if missing_manifests:
         return [f"missing manifest: {path}" for path in missing_manifests]
     try:
         manifest = load_manifest()
         community_manifest = load_community_manifest()
+        community_lock = load_community_lock()
     except (OSError, json.JSONDecodeError) as error:
         return [f"invalid manifest: {error}"]
     errors: list[str] = []
@@ -273,24 +373,61 @@ def validate() -> list[str]:
     for name in sorted(mapped - packages):
         errors.append(f"{SKILLS_ROOT / name}: manifest entry has no package")
 
-    community_entries = community_manifest.get("skills")
-    if not isinstance(community_entries, list):
-        errors.append(f"{COMMUNITY_MANIFEST}: skills must be a list")
+    errors.extend(community_manifest_errors(community_manifest))
+    raw_community_entries = community_manifest.get("skills")
+    if isinstance(raw_community_entries, list):
+        for entry in raw_community_entries:
+            if isinstance(entry, dict) and isinstance(entry.get("name"), str):
+                name = entry["name"]
+                if name not in packages:
+                    errors.append(f"{SKILLS_ROOT / name}: community package is missing")
+
+    lock_entries = community_lock.get("skills")
+    lock_by_name: dict[str, dict[str, object]] = {}
+    if not isinstance(lock_entries, list):
+        errors.append(f"{COMMUNITY_LOCK}: skills must be a list")
     else:
-        community_names: list[str] = []
-        for entry in community_entries:
+        lock_names: list[str] = []
+        for entry in lock_entries:
             if not isinstance(entry, dict) or not isinstance(entry.get("name"), str):
-                errors.append(f"{COMMUNITY_MANIFEST}: every skill needs a string name")
+                errors.append(f"{COMMUNITY_LOCK}: every skill needs a string name")
                 continue
             name = entry["name"]
-            community_names.append(name)
-            if name not in packages:
-                errors.append(f"{SKILLS_ROOT / name}: community package is missing")
+            lock_names.append(name)
+            lock_by_name[name] = entry
             for field in ("source", "skill_path", "folder_hash"):
                 if not isinstance(entry.get(field), str) or not entry[field]:
-                    errors.append(f"{COMMUNITY_MANIFEST}: {name}.{field} must be a non-empty string")
-        if community_names != sorted(set(community_names)):
-            errors.append(f"{COMMUNITY_MANIFEST}: skills must be sorted and unique")
+                    errors.append(f"{COMMUNITY_LOCK}: {name}.{field} must be a non-empty string")
+            entry_agents = entry.get("agents")
+            if (
+                not isinstance(entry_agents, list)
+                or not all(isinstance(agent, str) for agent in entry_agents)
+                or entry_agents != ordered_agents(entry_agents)
+                or not entry_agents
+            ):
+                errors.append(f"{COMMUNITY_LOCK}: {name}.agents must be an ordered, unique subset of codex/claude")
+        if lock_names != sorted(set(lock_names)):
+            errors.append(f"{COMMUNITY_LOCK}: skills must be sorted and unique")
+
+    if isinstance(raw_community_entries, list) and isinstance(lock_entries, list):
+        desired_by_name = {
+            entry["name"]: entry
+            for entry in raw_community_entries
+            if isinstance(entry, dict) and isinstance(entry.get("name"), str)
+        }
+        if set(desired_by_name) != set(lock_by_name):
+            errors.append(
+                f"{COMMUNITY_LOCK}: names must match the desired community skill list; "
+                "run make update-community, then make capture"
+            )
+        for name in sorted(set(desired_by_name) & set(lock_by_name)):
+            desired = desired_by_name[name]
+            locked = lock_by_name[name]
+            if desired.get("source") != locked.get("source") or desired.get("agents") != locked.get("agents"):
+                errors.append(
+                    f"{COMMUNITY_LOCK}: {name} source/agents differ from desired state; "
+                    "run make update-community, then make capture"
+                )
 
     for entrypoint in SKILLS_ROOT.rglob("SKILL.md"):
         text = entrypoint.read_text(encoding="utf-8", errors="replace")
@@ -415,6 +552,128 @@ def install_community(agent_home: Path, dry_run: bool) -> int:
     return 0
 
 
+def cli_agent_name(agent: str) -> str:
+    return "claude-code" if agent == "claude" else agent
+
+
+def run_skills_command(command: list[str], dry_run: bool) -> None:
+    print(f"RUN: {shlex.join(command)}")
+    if not dry_run:
+        subprocess.run(command, check=True)
+
+
+def remove_managed_skill(path: Path, dry_run: bool) -> None:
+    if not path.exists() and not path.is_symlink():
+        return
+    print(f"REMOVE: {path}")
+    if dry_run:
+        return
+    if path.is_symlink() or path.is_file():
+        path.unlink()
+    else:
+        shutil.rmtree(path)
+
+
+def update_community(agent_home: Path, dry_run: bool) -> int:
+    """Reconcile installed community skills with the declarative desired list."""
+    try:
+        desired_manifest = load_community_manifest()
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"ERROR: invalid community manifest: {error}", file=sys.stderr)
+        return 1
+
+    errors = community_manifest_errors(desired_manifest)
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}", file=sys.stderr)
+        return 1
+
+    try:
+        lock_manifest = load_community_lock() if COMMUNITY_LOCK.is_file() else {"version": 1, "skills": []}
+    except (OSError, json.JSONDecodeError) as error:
+        print(f"ERROR: invalid community lock: {error}", file=sys.stderr)
+        return 1
+    lock_entries = lock_manifest.get("skills")
+    if not isinstance(lock_entries, list):
+        print(f"ERROR: {COMMUNITY_LOCK}: skills must be a list", file=sys.stderr)
+        return 1
+
+    desired_entries = desired_manifest["skills"]
+    desired_by_name = {entry["name"]: entry for entry in desired_entries}
+    previous_by_name = {
+        entry["name"]: entry
+        for entry in lock_entries
+        if isinstance(entry, dict) and isinstance(entry.get("name"), str)
+    }
+
+    try:
+        for entry in desired_entries:
+            name = entry["name"]
+            agents = entry["agents"]
+            command = [
+                "npx",
+                "skills",
+                "add",
+                entry["source"],
+                "--skill",
+                name,
+                "-g",
+                "-y",
+                "--copy",
+            ]
+            for agent in agents:
+                command.extend(["-a", cli_agent_name(agent)])
+            run_skills_command(command, dry_run)
+
+            previous = previous_by_name.get(name)
+            if previous:
+                previous_agents = previous.get("agents", [])
+                if isinstance(previous_agents, list):
+                    for stale_agent in set(ordered_agents(previous_agents)) - set(agents):
+                        remove_managed_skill(source_roots(agent_home)[stale_agent] / name, dry_run)
+
+            if dry_run:
+                continue
+            targets = community_target_roots(agent_home)
+            candidates = [targets["shared"] / name]
+            candidates.extend(source_roots(agent_home)[agent] / name for agent in agents)
+            source = next((path for path in candidates if (path / "SKILL.md").is_file()), None)
+            if source is None:
+                raise FileNotFoundError(
+                    f"installer completed but {name!r} was not found under a managed skills directory"
+                )
+            with tempfile.TemporaryDirectory(prefix=f".{name}.community-", dir=agent_home) as temporary:
+                staged = Path(temporary) / name
+                copy_package(source, staged)
+                mirror_tree(staged, targets["shared"] / name, dry_run=False)
+                for agent in agents:
+                    mirror_tree(staged, source_roots(agent_home)[agent] / name, dry_run=False)
+
+        for name in sorted(set(previous_by_name) - set(desired_by_name)):
+            previous_agents = previous_by_name[name].get("agents", ["codex", "claude"])
+            if not isinstance(previous_agents, list):
+                previous_agents = ["codex", "claude"]
+            agents = ordered_agents(previous_agents)
+            command = ["npx", "skills", "remove", name, "-g", "-y"]
+            for agent in agents:
+                command.extend(["-a", cli_agent_name(agent)])
+            run_skills_command(command, dry_run)
+            for root in community_target_roots(agent_home).values():
+                remove_managed_skill(root / name, dry_run)
+    except FileNotFoundError as error:
+        print(f"ERROR: {error}", file=sys.stderr)
+        return 1
+    except subprocess.CalledProcessError as error:
+        print(f"ERROR: community installer exited with status {error.returncode}", file=sys.stderr)
+        return error.returncode or 1
+
+    if dry_run:
+        print("Dry run only; no community skills were changed.")
+    else:
+        print("Community skills now match the desired list. Run 'make capture' to snapshot and lock them.")
+    return 0
+
+
 def check(agent_home: Path) -> int:
     errors = validate()
     if errors:
@@ -467,7 +726,15 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
         "action",
-        choices=("capture", "validate", "install", "check", "install-community", "check-community"),
+        choices=(
+            "capture",
+            "validate",
+            "install",
+            "check",
+            "install-community",
+            "update-community",
+            "check-community",
+        ),
     )
     parser.add_argument("--home", type=Path, default=Path.home(), help="agent home directory")
     parser.add_argument("--dry-run", action="store_true", help="show install changes without writing")
@@ -491,6 +758,8 @@ def main() -> int:
         return install(agent_home, args.dry_run)
     if args.action == "install-community":
         return install_community(agent_home, args.dry_run)
+    if args.action == "update-community":
+        return update_community(agent_home, args.dry_run)
     if args.action == "check-community":
         return check_community(agent_home)
     return check(agent_home)

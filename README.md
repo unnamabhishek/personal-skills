@@ -18,7 +18,8 @@ commands/
   claude/                  Custom Claude Code slash commands
 inventory/
   agent-skills.json        Maps canonical packages to Codex and/or Claude
-  community-skills.json    Machine-readable pinned community package list
+  community-skills.json    Declarative list of wanted community skills
+  community-lock.json      Generated capture of installed community revisions
   community-skills.md      Installed third-party skills and provenance
   plugins.md               Marketplace-managed plugins and pinned versions
 scripts/
@@ -69,7 +70,51 @@ Or use the shorthand:
 make sync
 ```
 
-## Install pinned community skills everywhere
+## Maintain community skills
+
+Edit only `inventory/community-skills.json` when adding or removing a community
+skill. Each entry declares an upstream source, skill name, and target agents:
+
+```json
+{
+  "name": "find-skills",
+  "source": "vercel-labs/skills",
+  "agents": ["codex", "claude"]
+}
+```
+
+Then reconcile the machine with that desired list:
+
+```bash
+make update-community
+make capture
+make validate
+git diff --stat
+```
+
+`make update-community` re-runs the upstream installer for every listed skill,
+so it installs missing skills and updates existing skills. It also uninstalls
+skills that are present in the last generated `community-lock.json` but were
+removed from the desired list. It copies each installed package into the shared
+`~/.agents/skills` directory and the requested Codex/Claude directories so
+custom `AGENTS.md` and command files can depend on the same names everywhere.
+
+Preview the reconciliation without making changes:
+
+```bash
+python3 scripts/skill_sync.py update-community --dry-run
+```
+
+`make capture` snapshots the resulting installed contents under `skills/` and
+regenerates `inventory/community-lock.json`. Do not manually edit captured
+community packages or the generated lock; change the desired list and reconcile
+again. Commit both the desired list and captured lock/snapshot.
+
+The updater uses the cross-agent Skills CLI through `npx`, so Node.js and npm
+must be installed. The commands and Python synchronization script work on macOS
+and Linux. GNU-specific shell tools are not required.
+
+### Restore the repository-pinned versions
 
 Install the exact community versions stored in the checked-out Git commit:
 
@@ -85,7 +130,7 @@ python3 scripts/skill_sync.py install-community
 python3 scripts/skill_sync.py check-community
 ```
 
-This copies every package in `inventory/community-skills.json` to the shared
+This copies every desired community package from `skills/` to the shared
 `~/.agents/skills`, Codex `~/.codex/skills`, and Claude
 `~/.claude/skills` directories. It does not contact upstream repositories, so
 all machines checked out at the same Git commit receive the same contents.
@@ -98,15 +143,6 @@ Preview the changes first with:
 
 ```bash
 python3 scripts/skill_sync.py install-community --dry-run
-```
-
-Community skills have their own upstream lifecycle. Update globally installed
-community skills separately, then capture their updated contents:
-
-```bash
-make update-community
-make capture
-git diff --stat
 ```
 
 Claude marketplace plugins are updated from Claude Code's `/plugin` manager.
@@ -180,13 +216,17 @@ does not overwrite unreviewed local changes. For example, from this repository:
 
 ## Updating community inventories
 
-- Skills installed through the community skills installer are recorded in
-  [`inventory/community-skills.md`](inventory/community-skills.md).
+- The editable desired set is
+  [`inventory/community-skills.json`](inventory/community-skills.json).
+- Captured upstream revisions are generated in
+  [`inventory/community-lock.json`](inventory/community-lock.json) and
+  summarized in [`inventory/community-skills.md`](inventory/community-skills.md).
 - Marketplace-managed Claude plugins are recorded in
   [`inventory/plugins.md`](inventory/plugins.md).
 
-Update these inventories after intentionally adding, removing, or upgrading a
-third-party item. Do not commit caches, access tokens, marketplace checkouts, or
+For community skills, edit only the desired set and then run
+`make update-community && make capture`. Update the human-readable summary when
+useful. Do not commit caches, access tokens, marketplace checkouts, or
 machine-specific Claude/Codex configuration.
 
 ## Before publishing

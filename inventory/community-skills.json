@@ -4,38 +4,32 @@
     {
       "name": "autobrowse",
       "source": "browserbase/skills",
-      "skill_path": "skills/autobrowse/SKILL.md",
-      "folder_hash": "0567025052d402028858de73fe397c72298d6d49"
+      "agents": ["codex", "claude"]
     },
     {
       "name": "deepeval",
       "source": "confident-ai/deepeval",
-      "skill_path": "skills/deepeval/SKILL.md",
-      "folder_hash": "fa2428181c528b8c3440755c04f7421598745d7f"
+      "agents": ["codex", "claude"]
     },
     {
       "name": "excel-automation",
       "source": "claude-office-skills/skills",
-      "skill_path": "excel-automation/SKILL.md",
-      "folder_hash": "6b782ba55a18abcb612a0b1ae06a5b970be57a2e"
+      "agents": ["codex", "claude"]
     },
     {
       "name": "figma-use",
       "source": "figma/mcp-server-guide",
-      "skill_path": "skills/figma-use/SKILL.md",
-      "folder_hash": "4ba2615050e8340a11b0f43f6eee21ce73ff1c56"
+      "agents": ["codex", "claude"]
     },
     {
       "name": "find-skills",
       "source": "vercel-labs/skills",
-      "skill_path": "skills/find-skills/SKILL.md",
-      "folder_hash": "3013fdeb8a11b10b1eb795ec3ae8bfca38f7c26d"
+      "agents": ["codex", "claude"]
     },
     {
       "name": "typesafe-ai",
       "source": "typesafe-ai/skills",
-      "skill_path": "skills/typesafe-ai/SKILL.md",
-      "folder_hash": "678c375b883794bf4292715a43acbba5c84681aa"
+      "agents": ["codex", "claude"]
     }
   ]
 }

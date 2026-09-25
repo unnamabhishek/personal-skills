@@ -38,7 +38,36 @@ class SkillSyncTests(unittest.TestCase):
             inventory.mkdir()
             community_manifest = inventory / "community-skills.json"
             community_manifest.write_text(
-                json.dumps({"version": 1, "skills": [{"name": "sample-community", "source": "owner/repo", "skill_path": "SKILL.md", "folder_hash": "abc"}]}),
+                json.dumps(
+                    {
+                        "version": 1,
+                        "skills": [
+                            {
+                                "name": "sample-community",
+                                "source": "owner/repo",
+                                "agents": ["codex", "claude"],
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            community_lock = inventory / "community-lock.json"
+            community_lock.write_text(
+                json.dumps(
+                    {
+                        "version": 1,
+                        "skills": [
+                            {
+                                "name": "sample-community",
+                                "source": "owner/repo",
+                                "agents": ["codex", "claude"],
+                                "skill_path": "SKILL.md",
+                                "folder_hash": "abc",
+                            }
+                        ],
+                    }
+                ),
                 encoding="utf-8",
             )
             agent_manifest = inventory / "agent-skills.json"
@@ -56,6 +85,7 @@ class SkillSyncTests(unittest.TestCase):
                 CLAUDE_COMMANDS=commands,
                 AGENT_MANIFEST=agent_manifest,
                 COMMUNITY_MANIFEST=community_manifest,
+                COMMUNITY_LOCK=community_lock,
             ):
                 with redirect_stdout(io.StringIO()):
                     self.assertEqual(0, skill_sync.install_community(agent_home, dry_run=False))
@@ -69,6 +99,136 @@ class SkillSyncTests(unittest.TestCase):
                     self.assertEqual(0, skill_sync.install_community(agent_home, dry_run=False))
                     self.assertEqual(0, skill_sync.check_community(agent_home))
                 self.assertFalse(stale.exists())
+
+    def test_update_community_dry_run_adds_desired_and_removes_retired(self):
+        with tempfile.TemporaryDirectory() as home_directory, tempfile.TemporaryDirectory() as repo_directory:
+            agent_home = Path(home_directory)
+            inventory = Path(repo_directory) / "inventory"
+            inventory.mkdir()
+            desired = inventory / "community-skills.json"
+            desired.write_text(
+                json.dumps(
+                    {
+                        "version": 1,
+                        "skills": [
+                            {"name": "new-skill", "source": "owner/repo", "agents": ["codex", "claude"]}
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            lock = inventory / "community-lock.json"
+            lock.write_text(
+                json.dumps(
+                    {
+                        "version": 1,
+                        "skills": [
+                            {
+                                "name": "old-skill",
+                                "source": "old/repo",
+                                "agents": ["codex", "claude"],
+                                "skill_path": "SKILL.md",
+                                "folder_hash": "abc",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            with mock.patch.multiple(skill_sync, COMMUNITY_MANIFEST=desired, COMMUNITY_LOCK=lock):
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    self.assertEqual(0, skill_sync.update_community(agent_home, dry_run=True))
+            rendered = output.getvalue()
+            self.assertIn("npx skills remove old-skill", rendered)
+            self.assertIn("npx skills add owner/repo --skill new-skill", rendered)
+            self.assertIn("-a codex -a claude-code", rendered)
+
+    def test_update_community_installs_missing_skill_for_both_agents(self):
+        with tempfile.TemporaryDirectory() as home_directory, tempfile.TemporaryDirectory() as repo_directory:
+            agent_home = Path(home_directory)
+            inventory = Path(repo_directory) / "inventory"
+            inventory.mkdir()
+            desired = inventory / "community-skills.json"
+            desired.write_text(
+                json.dumps(
+                    {
+                        "version": 1,
+                        "skills": [
+                            {"name": "new-skill", "source": "owner/repo", "agents": ["codex", "claude"]}
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            lock = inventory / "community-lock.json"
+            lock.write_text(json.dumps({"version": 1, "skills": []}), encoding="utf-8")
+
+            def fake_installer(_command, _dry_run):
+                package = agent_home / ".agents" / "skills" / "new-skill"
+                package.mkdir(parents=True)
+                (package / "SKILL.md").write_text(
+                    "---\nname: new-skill\ndescription: Test.\n---\n", encoding="utf-8"
+                )
+
+            with mock.patch.multiple(skill_sync, COMMUNITY_MANIFEST=desired, COMMUNITY_LOCK=lock):
+                with mock.patch.object(skill_sync, "run_skills_command", side_effect=fake_installer):
+                    with redirect_stdout(io.StringIO()):
+                        self.assertEqual(0, skill_sync.update_community(agent_home, dry_run=False))
+            for root in (".agents", ".codex", ".claude"):
+                self.assertTrue((agent_home / root / "skills" / "new-skill" / "SKILL.md").is_file())
+
+    def test_update_community_removes_retired_managed_skill(self):
+        with tempfile.TemporaryDirectory() as home_directory, tempfile.TemporaryDirectory() as repo_directory:
+            agent_home = Path(home_directory)
+            inventory = Path(repo_directory) / "inventory"
+            inventory.mkdir()
+            desired = inventory / "community-skills.json"
+            desired.write_text(json.dumps({"version": 1, "skills": []}), encoding="utf-8")
+            lock = inventory / "community-lock.json"
+            lock.write_text(
+                json.dumps(
+                    {
+                        "version": 1,
+                        "skills": [
+                            {
+                                "name": "old-skill",
+                                "source": "old/repo",
+                                "agents": ["codex", "claude"],
+                                "skill_path": "SKILL.md",
+                                "folder_hash": "abc",
+                            }
+                        ],
+                    }
+                ),
+                encoding="utf-8",
+            )
+            for root in (".agents", ".codex", ".claude"):
+                package = agent_home / root / "skills" / "old-skill"
+                package.mkdir(parents=True)
+                (package / "SKILL.md").write_text("old", encoding="utf-8")
+
+            with mock.patch.multiple(skill_sync, COMMUNITY_MANIFEST=desired, COMMUNITY_LOCK=lock):
+                with mock.patch.object(skill_sync, "run_skills_command") as installer:
+                    with redirect_stdout(io.StringIO()):
+                        self.assertEqual(0, skill_sync.update_community(agent_home, dry_run=False))
+            installer.assert_called_once_with(
+                [
+                    "npx",
+                    "skills",
+                    "remove",
+                    "old-skill",
+                    "-g",
+                    "-y",
+                    "-a",
+                    "codex",
+                    "-a",
+                    "claude-code",
+                ],
+                False,
+            )
+            for root in (".agents", ".codex", ".claude"):
+                self.assertFalse((agent_home / root / "skills" / "old-skill").exists())
 
     def test_check_detects_command_drift(self):
         with tempfile.TemporaryDirectory() as directory:
@@ -113,6 +273,12 @@ class SkillSyncTests(unittest.TestCase):
             commands = agent_home / ".claude" / "commands"
             commands.mkdir(parents=True)
             (commands / "sample.md").write_text("sample", encoding="utf-8")
+            inventory = repo / "inventory"
+            inventory.mkdir()
+            community_manifest = inventory / "community-skills.json"
+            community_manifest.write_text(json.dumps({"version": 1, "skills": []}), encoding="utf-8")
+            community_lock = inventory / "community-lock.json"
+            community_lock.write_text(json.dumps({"version": 1, "skills": []}), encoding="utf-8")
 
             with mock.patch.multiple(
                 skill_sync,
@@ -120,7 +286,8 @@ class SkillSyncTests(unittest.TestCase):
                 SKILLS_ROOT=repo / "skills",
                 CLAUDE_COMMANDS=repo / "commands" / "claude",
                 AGENT_MANIFEST=repo / "inventory" / "agent-skills.json",
-                COMMUNITY_MANIFEST=skill_sync.COMMUNITY_MANIFEST,
+                COMMUNITY_MANIFEST=community_manifest,
+                COMMUNITY_LOCK=community_lock,
             ):
                 with redirect_stdout(io.StringIO()):
                     self.assertEqual(0, skill_sync.capture(agent_home))
