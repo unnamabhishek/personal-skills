@@ -6,8 +6,14 @@
   },
   "agents": {
     "codex": [
+      "autobrowse",
       "create-plan",
       "cyclomatic-complexity",
+      "deepeval",
+      "excel-automation",
+      "figma-use",
+      "find-skills",
+      "typesafe-ai",
       "unslop",
       "vibe"
     ],

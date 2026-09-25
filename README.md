@@ -18,6 +18,7 @@ commands/
   claude/                  Custom Claude Code slash commands
 inventory/
   agent-skills.json        Maps canonical packages to Codex and/or Claude
+  community-skills.json    Machine-readable pinned community package list
   community-skills.md      Installed third-party skills and provenance
   plugins.md               Marketplace-managed plugins and pinned versions
 scripts/
@@ -66,6 +67,37 @@ Or use the shorthand:
 
 ```bash
 make sync
+```
+
+## Install pinned community skills everywhere
+
+Install the exact community versions stored in the checked-out Git commit:
+
+```bash
+make install-community
+make check-community
+```
+
+Without `make`, run:
+
+```bash
+python3 scripts/skill_sync.py install-community
+python3 scripts/skill_sync.py check-community
+```
+
+This copies every package in `inventory/community-skills.json` to the shared
+`~/.agents/skills`, Codex `~/.codex/skills`, and Claude
+`~/.claude/skills` directories. It does not contact upstream repositories, so
+all machines checked out at the same Git commit receive the same contents.
+The command treats these six installed package directories as repository-owned:
+stale files and uncommitted local edits inside them are replaced so a machine
+cannot retain a mixture of two community versions. Other skill directories are
+untouched.
+
+Preview the changes first with:
+
+```bash
+python3 scripts/skill_sync.py install-community --dry-run
 ```
 
 Community skills have their own upstream lifecycle. Update globally installed

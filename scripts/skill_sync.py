@@ -18,6 +18,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 SKILLS_ROOT = REPO_ROOT / "skills"
 CLAUDE_COMMANDS = REPO_ROOT / "commands" / "claude"
 AGENT_MANIFEST = REPO_ROOT / "inventory" / "agent-skills.json"
+COMMUNITY_MANIFEST = REPO_ROOT / "inventory" / "community-skills.json"
 SKILL_NAME = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 IGNORED_NAMES = {".DS_Store", ".git", ".pytest_cache", "__pycache__"}
 EXCLUDED_CAPTURE_PATHS = (Path("vibe/outputs"),)
@@ -110,6 +111,14 @@ def source_roots(agent_home: Path) -> dict[str, Path]:
     return {"codex": agent_home / ".codex" / "skills", "claude": agent_home / ".claude" / "skills"}
 
 
+def community_target_roots(agent_home: Path) -> dict[str, Path]:
+    return {
+        "shared": agent_home / ".agents" / "skills",
+        "codex": agent_home / ".codex" / "skills",
+        "claude": agent_home / ".claude" / "skills",
+    }
+
+
 def replace_directory(staged: Path, destination: Path) -> None:
     destination.parent.mkdir(parents=True, exist_ok=True)
     backup = destination.with_name(f".{destination.name}.capture-backup")
@@ -144,6 +153,14 @@ def capture(agent_home: Path) -> int:
         staged_commands.mkdir(parents=True)
         agents: dict[str, list[str]] = {"codex": [], "claude": []}
         source_hashes: dict[str, str] = {}
+        community = set(community_skill_names())
+        shared_root = agent_home / ".agents" / "skills"
+
+        for name in sorted(community):
+            skill = shared_root / name
+            if (skill / "SKILL.md").is_file():
+                copy_package(skill, staged_skills / name)
+                source_hashes[name] = tree_digest(skill)
 
         for agent, root in sources.items():
             for skill in visible_directories(root):
@@ -152,6 +169,9 @@ def capture(agent_home: Path) -> int:
                     continue
                 name = skill.name
                 digest = tree_digest(skill)
+                if name in community and name in source_hashes:
+                    agents[agent].append(name)
+                    continue
                 if name in source_hashes and source_hashes[name] != digest:
                     print(
                         f"ERROR: {name!r} differs between agents; reconcile or rename it before capture",
@@ -162,6 +182,11 @@ def capture(agent_home: Path) -> int:
                     copy_package(skill, staged_skills / name)
                     source_hashes[name] = digest
                 agents[agent].append(name)
+
+        for name in sorted(community & source_hashes.keys()):
+            for agent in agents:
+                if name not in agents[agent]:
+                    agents[agent].append(name)
 
         prune_runtime_state(staged_skills)
         eval_count = add_eval_scaffolds(staged_skills)
@@ -203,13 +228,24 @@ def load_manifest() -> dict[str, object]:
     return json.loads(AGENT_MANIFEST.read_text(encoding="utf-8"))
 
 
+def load_community_manifest() -> dict[str, object]:
+    return json.loads(COMMUNITY_MANIFEST.read_text(encoding="utf-8"))
+
+
+def community_skill_names() -> list[str]:
+    manifest = load_community_manifest()
+    return sorted(item["name"] for item in manifest["skills"])
+
+
 def validate() -> list[str]:
-    if not AGENT_MANIFEST.is_file():
-        return [f"missing agent manifest: {AGENT_MANIFEST}"]
+    missing_manifests = [path for path in (AGENT_MANIFEST, COMMUNITY_MANIFEST) if not path.is_file()]
+    if missing_manifests:
+        return [f"missing manifest: {path}" for path in missing_manifests]
     try:
         manifest = load_manifest()
+        community_manifest = load_community_manifest()
     except (OSError, json.JSONDecodeError) as error:
-        return [f"invalid agent manifest: {error}"]
+        return [f"invalid manifest: {error}"]
     errors: list[str] = []
     agents = manifest.get("agents")
     if not isinstance(agents, dict):
@@ -236,6 +272,25 @@ def validate() -> list[str]:
         errors.append(f"{SKILLS_ROOT / name}: package is not assigned to an agent")
     for name in sorted(mapped - packages):
         errors.append(f"{SKILLS_ROOT / name}: manifest entry has no package")
+
+    community_entries = community_manifest.get("skills")
+    if not isinstance(community_entries, list):
+        errors.append(f"{COMMUNITY_MANIFEST}: skills must be a list")
+    else:
+        community_names: list[str] = []
+        for entry in community_entries:
+            if not isinstance(entry, dict) or not isinstance(entry.get("name"), str):
+                errors.append(f"{COMMUNITY_MANIFEST}: every skill needs a string name")
+                continue
+            name = entry["name"]
+            community_names.append(name)
+            if name not in packages:
+                errors.append(f"{SKILLS_ROOT / name}: community package is missing")
+            for field in ("source", "skill_path", "folder_hash"):
+                if not isinstance(entry.get(field), str) or not entry[field]:
+                    errors.append(f"{COMMUNITY_MANIFEST}: {name}.{field} must be a non-empty string")
+        if community_names != sorted(set(community_names)):
+            errors.append(f"{COMMUNITY_MANIFEST}: skills must be sorted and unique")
 
     for entrypoint in SKILLS_ROOT.rglob("SKILL.md"):
         text = entrypoint.read_text(encoding="utf-8", errors="replace")
@@ -268,6 +323,25 @@ def same_tree(source: Path, target: Path) -> bool:
     return True
 
 
+def exact_same_tree(source: Path, target: Path) -> bool:
+    if not source.is_dir() or not target.is_dir():
+        return False
+    source_names = {child.name for child in source.iterdir() if not ignored(child)}
+    target_names = {child.name for child in target.iterdir() if not ignored(child)}
+    if source_names != target_names:
+        return False
+    for child in source.iterdir():
+        if ignored(child):
+            continue
+        installed = target / child.name
+        if child.is_dir():
+            if not exact_same_tree(child, installed):
+                return False
+        elif not same_file(child, installed):
+            return False
+    return True
+
+
 def overlay_tree(source: Path, target: Path) -> None:
     target.mkdir(parents=True, exist_ok=True)
     for child in source.iterdir():
@@ -286,6 +360,19 @@ def copy_tree(source: Path, target: Path, dry_run: bool) -> None:
     print(f"{state}: {target}")
     if not dry_run and state == "UPDATE":
         overlay_tree(source, target)
+
+
+def mirror_tree(source: Path, target: Path, dry_run: bool) -> None:
+    actual_target = target.resolve(strict=False) if target.is_symlink() else target
+    state = "CURRENT" if exact_same_tree(source, actual_target) else "UPDATE"
+    print(f"{state}: {target}")
+    if dry_run or state == "CURRENT":
+        return
+    actual_target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix=f".{actual_target.name}.install-", dir=actual_target.parent) as temporary:
+        staged = Path(temporary) / actual_target.name
+        copy_package(source, staged)
+        replace_directory(staged, actual_target)
 
 
 def copy_file(source: Path, target: Path, dry_run: bool) -> None:
@@ -310,6 +397,21 @@ def install(agent_home: Path, dry_run: bool) -> int:
     command_target = agent_home / ".claude" / "commands"
     for command in visible_files(CLAUDE_COMMANDS):
         copy_file(command, command_target / command.name, dry_run)
+    return 0
+
+
+def install_community(agent_home: Path, dry_run: bool) -> int:
+    errors = validate()
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}", file=sys.stderr)
+        return 1
+    names = community_skill_names()
+    for target_name, root in community_target_roots(agent_home).items():
+        for name in names:
+            mirror_tree(SKILLS_ROOT / name, root / name, dry_run)
+    if not dry_run:
+        print(f"Installed {len(names)} pinned community skills to shared, Codex, and Claude directories.")
     return 0
 
 
@@ -340,9 +442,33 @@ def check(agent_home: Path) -> int:
     return 0
 
 
+def check_community(agent_home: Path) -> int:
+    errors = validate()
+    if errors:
+        for error in errors:
+            print(f"ERROR: {error}", file=sys.stderr)
+        return 1
+    drift: list[str] = []
+    for target_name, root in community_target_roots(agent_home).items():
+        for name in community_skill_names():
+            target = root / name
+            actual_target = target.resolve(strict=False) if target.is_symlink() else target
+            if not exact_same_tree(SKILLS_ROOT / name, actual_target):
+                drift.append(f"{target_name} community skill differs or is missing: {target}")
+    if drift:
+        for item in drift:
+            print(f"DRIFT: {item}")
+        return 1
+    print("All pinned community skills are current across shared, Codex, and Claude directories.")
+    return 0
+
+
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("capture", "validate", "install", "check"))
+    parser.add_argument(
+        "action",
+        choices=("capture", "validate", "install", "check", "install-community", "check-community"),
+    )
     parser.add_argument("--home", type=Path, default=Path.home(), help="agent home directory")
     parser.add_argument("--dry-run", action="store_true", help="show install changes without writing")
     return parser.parse_args()
@@ -363,6 +489,10 @@ def main() -> int:
         return 0
     if args.action == "install":
         return install(agent_home, args.dry_run)
+    if args.action == "install-community":
+        return install_community(agent_home, args.dry_run)
+    if args.action == "check-community":
+        return check_community(agent_home)
     return check(agent_home)
 
 

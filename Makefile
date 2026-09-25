@@ -1,4 +1,4 @@
-.PHONY: capture validate check sync update-community test
+.PHONY: capture validate check sync install-community check-community update-community test
 
 capture:
 	python3 scripts/skill_sync.py capture
@@ -14,6 +14,12 @@ sync:
 	python3 scripts/skill_sync.py validate
 	python3 scripts/skill_sync.py install
 	python3 scripts/skill_sync.py check
+
+install-community:
+	python3 scripts/skill_sync.py install-community
+
+check-community:
+	python3 scripts/skill_sync.py check-community
 
 update-community:
 	npx skills update -g -y

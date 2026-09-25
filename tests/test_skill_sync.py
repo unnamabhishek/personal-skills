@@ -26,6 +26,50 @@ class SkillSyncTests(unittest.TestCase):
                 self.assertEqual(0, skill_sync.install(agent_home, dry_run=False))
                 self.assertEqual(0, skill_sync.check(agent_home))
 
+    def test_install_community_copies_pinned_skills_to_all_targets(self):
+        with tempfile.TemporaryDirectory() as home_directory, tempfile.TemporaryDirectory() as repo_directory:
+            agent_home = Path(home_directory)
+            repo = Path(repo_directory)
+            package = repo / "skills" / "sample-community"
+            package.mkdir(parents=True)
+            (package / "SKILL.md").write_text("---\nname: sample-community\ndescription: Test.\n---\n", encoding="utf-8")
+            (package / "evals").mkdir()
+            inventory = repo / "inventory"
+            inventory.mkdir()
+            community_manifest = inventory / "community-skills.json"
+            community_manifest.write_text(
+                json.dumps({"version": 1, "skills": [{"name": "sample-community", "source": "owner/repo", "skill_path": "SKILL.md", "folder_hash": "abc"}]}),
+                encoding="utf-8",
+            )
+            agent_manifest = inventory / "agent-skills.json"
+            agent_manifest.write_text(
+                json.dumps({"version": 1, "agents": {"codex": ["sample-community"], "claude": ["sample-community"]}}),
+                encoding="utf-8",
+            )
+            commands = repo / "commands" / "claude"
+            commands.mkdir(parents=True)
+
+            with mock.patch.multiple(
+                skill_sync,
+                REPO_ROOT=repo,
+                SKILLS_ROOT=repo / "skills",
+                CLAUDE_COMMANDS=commands,
+                AGENT_MANIFEST=agent_manifest,
+                COMMUNITY_MANIFEST=community_manifest,
+            ):
+                with redirect_stdout(io.StringIO()):
+                    self.assertEqual(0, skill_sync.install_community(agent_home, dry_run=False))
+                    self.assertEqual(0, skill_sync.check_community(agent_home))
+                for root in (".agents", ".codex", ".claude"):
+                    self.assertTrue((agent_home / root / "skills" / "sample-community" / "SKILL.md").is_file())
+                stale = agent_home / ".codex" / "skills" / "sample-community" / "stale.txt"
+                stale.write_text("from another version", encoding="utf-8")
+                with redirect_stdout(io.StringIO()):
+                    self.assertEqual(1, skill_sync.check_community(agent_home))
+                    self.assertEqual(0, skill_sync.install_community(agent_home, dry_run=False))
+                    self.assertEqual(0, skill_sync.check_community(agent_home))
+                self.assertFalse(stale.exists())
+
     def test_check_detects_command_drift(self):
         with tempfile.TemporaryDirectory() as directory:
             agent_home = Path(directory)
@@ -76,6 +120,7 @@ class SkillSyncTests(unittest.TestCase):
                 SKILLS_ROOT=repo / "skills",
                 CLAUDE_COMMANDS=repo / "commands" / "claude",
                 AGENT_MANIFEST=repo / "inventory" / "agent-skills.json",
+                COMMUNITY_MANIFEST=skill_sync.COMMUNITY_MANIFEST,
             ):
                 with redirect_stdout(io.StringIO()):
                     self.assertEqual(0, skill_sync.capture(agent_home))

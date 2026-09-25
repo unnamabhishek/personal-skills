@@ -4,6 +4,7 @@ Snapshot of community skills intentionally downloaded through the cross-agent
 skills installer. Their current contents are captured under `skills/`; this
 file preserves upstream provenance from `~/.agents/.skill-lock.json` as of
 2026-09-25. These projects remain owned and licensed by their upstream authors.
+The machine-readable install set is `inventory/community-skills.json`.
 
 | Skill | Upstream | Installed folder hash | Purpose/status |
 |---|---|---|---|
@@ -15,6 +16,10 @@ file preserves upstream provenance from `~/.agents/.skill-lock.json` as of
 | `typesafe-ai` | [typesafe-ai/skills](https://github.com/typesafe-ai/skills) | `678c375b883794bf4292715a43acbba5c84681aa` | Installed for TypeSafe AI workflows |
 
 ## Maintenance
+
+Install the repository-pinned versions consistently across shared, Codex, and
+Claude directories with `make install-community`. This is the reproducible
+installation path and does not select newer upstream revisions.
 
 Use the upstream installer to add or update these skills. Afterward, run
 `make capture`, compare `~/.agents/.skill-lock.json` with this table, and commit
