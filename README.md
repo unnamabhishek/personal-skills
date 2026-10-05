@@ -1,237 +1,206 @@
-# Personal Skills
+# Personal interactions
 
-This repository is the source of truth for Abhishek's coding-agent skills,
-custom commands, and the third-party extensions intentionally in use.
+This repository owns one versioned set of personal and community-maintained
+skills, commands, references, scripts, and evaluation cases. Codex, Claude Code,
+and Pi use that same set globally. Harness-specific locations and invocation
+syntax are adapters around the shared content.
 
-## Repository layout
+## Source of truth
 
 ```text
-skills/
-  <skill>/                Canonical copy of every captured skill package
-    SKILL.md               Required skill entry point
-    evals/                 Required evaluation cases (`.gitkeep` until added)
-    agents/                Optional agent metadata
-    scripts/               Optional deterministic helpers
-    references/            Optional supporting documentation
-    assets/                Optional output assets
-commands/
-  claude/                  Custom Claude Code slash commands
+skills/<name>/
+  SKILL.md                 Canonical instructions, including command workflows
+  references/              Supporting knowledge and durable learning
+  scripts/                 Reusable executable helpers
+  assets/                  Supporting assets
+  evals/                   Examples and expected behavior
+skills/interaction-catalog/
+  references/catalog.md    Generated index of top-level and bundled skills
+commands/claude/*.md        Relative aliases to canonical command skills
+.agents/skills -> ../skills Repo-local Codex/Pi discovery
 inventory/
-  agent-skills.json        Maps canonical packages to Codex and/or Claude
-  community-skills.json    Declarative list of wanted community skills
-  community-lock.json      Generated capture of installed community revisions
-  community-skills.md      Installed third-party skills and provenance
-  plugins.md               Marketplace-managed plugins and pinned versions
-scripts/
-  skill_sync.py            Capture, validate, install, and check artifacts
-tests/
+  agent-skills.json         Generated single package list for all three harnesses
+  community-skills.json     Desired upstream sources (editable)
+  community-lock.json       Captured upstream metadata and snapshot hashes
+  community-skills.md       Human-readable provenance
+  plugins.md                Harness-specific plugin versions and sources
+scripts/skill_sync.py       Catalog, validation, global links, and staged updates
 ```
 
-The repository contains the actual contents of every directly installed skill
-under `~/.codex/skills` and `~/.claude/skills`. Claude symlinks are dereferenced
-during capture, and identical packages used by both agents are stored once.
-`inventory/agent-skills.json` records which agent receives each package.
+`skills/` and this checkout's `.agents/skills/` are the same files. Global skill
+folders link to the same canonical package directories. An edit through any
+managed link is a repository edit; there is no copy-back step.
 
-Codex's built-in `.system` skills, plugin/cache directories, and generated Vibe
-runtime-session outputs are excluded because their owning applications update
-them. Marketplace plugin versions are still recorded in `inventory/plugins.md`.
-Every captured `SKILL.md`, including skills bundled inside a larger package,
-has a sibling `evals/` directory.
+All top-level packages are shared. `inventory/agent-skills.json` no longer has
+separate per-harness allowlists. Generate it with `make catalog` after adding or
+removing a package. The logical ID of any skill is its directory path relative
+to `skills/`, for example `code-qa` or `vibe/bundled/skills/docx`.
 
-## First-time setup
+Harnesses differ in how they discover bundled skills and how much of their skill
+list fits in context. Use `interaction-catalog` to find and open any of the
+versioned instructions by logical ID, including nested entries. Availability of
+instructions does not install the tools, MCP connectors, or runtimes they need.
+Plugin versions remain in `inventory/plugins.md`; plugin caches and credentials
+are managed by their owning harnesses.
+
+## Install globally
 
 ```bash
-git clone https://github.com/unnamabhishek/personal-skills.git
-cd personal-skills
-python3 scripts/skill_sync.py validate
+cd ~/Projects/personal-skills
+make verify
 python3 scripts/skill_sync.py install --dry-run
-python3 scripts/skill_sync.py install
+make install
+make check
 ```
 
-`install` uses the agent manifest to copy Codex packages to `~/.codex/skills`,
-Claude packages to `~/.claude/skills`, and version-controlled commands to
-`~/.claude/commands`. It only manages names present in the manifest and never
-removes unrelated installed skills or commands.
-
-## Regular sync
-
-Run this whenever you start work on a new machine or want the latest version:
+The first installation defaults to Codex and Claude Code. Later `make install`,
+`make sync`, and `make check` use the harnesses recorded in the installation
+journal. Select a scope explicitly, or add Pi later:
 
 ```bash
-git pull --ff-only
-python3 scripts/skill_sync.py validate
-python3 scripts/skill_sync.py install
-python3 scripts/skill_sync.py check
+python3 scripts/skill_sync.py install --harnesses codex claude
+python3 scripts/skill_sync.py check --harnesses codex claude
+# When ready to enable Pi explicitly:
+python3 scripts/skill_sync.py install --harnesses pi
 ```
 
-Or use the shorthand:
+Scoped installation preserves other harnesses' files and journal entries. It
+does not create Pi-specific folders when only Codex and Claude are selected.
+Pi itself also discovers the shared `~/.agents/skills` location if launched.
 
-```bash
-make sync
-```
+Depending on the selected harnesses, installation creates package symlinks in:
 
-## Maintain community skills
+| Location | Purpose |
+|---|---|
+| `~/.agents/skills/<name>` | Shared skill discovery, including Codex and Pi |
+| `~/.codex/skills/<name>` | Compatibility with existing Codex installations |
+| `~/.claude/skills/<name>` | Claude Code skills and command invocation |
+| `~/.pi/agent/skills/<name>` | Pi skill discovery |
+| `~/.claude/commands/<name>.md` | Existing command aliases to shared skills |
 
-Edit only `inventory/community-skills.json` when adding or removing a community
-skill. Each entry declares an upstream source, skill name, and target agents:
+Existing files at managed names are moved to
+`~/.personal-skills-backups/<timestamp>/` before linking. Unrelated skills,
+plugins, settings, credentials, and Codex's `.system` directory are left alone.
+The installation journal is `~/.personal-skills/install-state.json`. It lets
+subsequent installs retire only previously managed links when a package is
+removed. Installation rolls back its file moves if it fails.
 
-```json
-{
-  "name": "find-skills",
-  "source": "vercel-labs/skills",
-  "agents": ["codex", "claude"]
-}
-```
+Keep this checkout available while using the skills. After moving the checkout,
+run `make install` again to refresh the absolute global links. Restart the harness
+or reload its skills if its current session still shows old metadata.
 
-Then reconcile the machine with that desired list:
+## Invoke the same interaction
 
-```bash
-make update-community
-make capture
-make validate
-git diff --stat
-```
+| Workflow | Codex CLI | Claude Code | Pi |
+|---|---|---|---|
+| Explain specific code | `$code-qa` | `/code-qa` | `/skill:code-qa` |
+| Apply personal code style | `$code-style` | `/code-style` | `/skill:code-style` |
+| Explore a codebase | `$explore-codebase` | `/explore-codebase` | `/skill:explore-codebase` |
+| Find any shared/bundled workflow | `$interaction-catalog` | `/interaction-catalog` | `/skill:interaction-catalog` |
 
-`make update-community` re-runs the upstream installer for every listed skill,
-so it installs missing skills and updates existing skills. It also uninstalls
-skills that are present in the last generated `community-lock.json` but were
-removed from the desired list. It copies each installed package into the shared
-`~/.agents/skills` directory and the requested Codex/Claude directories so
-custom `AGENTS.md` and command files can depend on the same names everywhere.
+Supply the path or question alongside the invocation. The same `SKILL.md`
+contains the workflow in each harness. Tools and command syntax can differ;
+harness-specific tool permissions are not portable guarantees.
 
-Preview the reconciliation without making changes:
+References: [Codex skills](https://learn.chatgpt.com/docs/build-skills),
+[Claude skills and commands](https://code.claude.com/docs/en/skills),
+[Pi skills](https://github.com/earendil-works/pi/blob/main/packages/coding-agent/docs/skills.md).
+
+## Routine updates and verification
+
+| Task | Command |
+|---|---|
+| Pull the versioned content | `git pull --ff-only` |
+| Refresh package list and logical index | `make catalog` |
+| Validate content structure and inventories | `make validate` |
+| Validate and test the sync tooling | `make verify` |
+| Install/refresh global links | `make install` |
+| Verify every managed global link | `make check` |
+| Pull, validate, install, and check | `make sync` |
+| Preview community upstream updates | `python3 scripts/skill_sync.py update-community --dry-run` |
+| Fetch community updates into the repo | `make update-community` |
+| Check links for community packages | `make check-community` |
+
+`make test` tests catalog, migration, linking, and update behavior. It does not
+run every skill's behavioral evals or prove that all external dependencies work.
+`install-community` remains an alias for the unified installation; it does not
+create a second set of copies or fetch from upstream.
+
+## Update community content
+
+Edit `inventory/community-skills.json` to add/remove an upstream source. Every
+entry targets `codex`, `claude`, and `pi`. Preserve upstream-owned snapshots;
+put personal customizations in a separate skill or a maintained fork.
 
 ```bash
 python3 scripts/skill_sync.py update-community --dry-run
-```
-
-`make capture` snapshots the resulting installed contents under `skills/` and
-regenerates `inventory/community-lock.json`. Do not manually edit captured
-community packages or the generated lock; change the desired list and reconcile
-again. Commit both the desired list and captured lock/snapshot.
-
-The updater uses the cross-agent Skills CLI through `npx`, so Node.js and npm
-must be installed. The commands and Python synchronization script work on macOS
-and Linux. GNU-specific shell tools are not required.
-
-### Restore the repository-pinned versions
-
-Install the exact community versions stored in the checked-out Git commit:
-
-```bash
-make install-community
-make check-community
-```
-
-Without `make`, run:
-
-```bash
-python3 scripts/skill_sync.py install-community
-python3 scripts/skill_sync.py check-community
-```
-
-This copies every desired community package from `skills/` to the shared
-`~/.agents/skills`, Codex `~/.codex/skills`, and Claude
-`~/.claude/skills` directories. It does not contact upstream repositories, so
-all machines checked out at the same Git commit receive the same contents.
-The command treats these six installed package directories as repository-owned:
-stale files and uncommitted local edits inside them are replaced so a machine
-cannot retain a mixture of two community versions. Other skill directories are
-untouched.
-
-Preview the changes first with:
-
-```bash
-python3 scripts/skill_sync.py install-community --dry-run
-```
-
-Claude marketplace plugins are updated from Claude Code's `/plugin` manager.
-After an intentional plugin change, update `inventory/plugins.md` from
-`~/.claude/plugins/installed_plugins.json`. Direct skills exposed under
-`~/.claude/skills` are included by the next `make capture`.
-
-## Capturing local changes
-
-Use capture when a skill or command was created, installed, or changed inside
-Codex or Claude Code:
-
-```bash
-make capture
-make validate
+make update-community
+make verify
 git diff --stat
-git status --short
+git diff
+make install
+make check
 ```
 
-Capture replaces the repository's `skills/` and `commands/claude/` snapshots
-with the current installed state. It dereferences top-level symlinks, ignores
-transient Python/Git cache files and Vibe runtime receipts, adds missing eval
-scaffolds, deduplicates identical cross-agent packages, and stops if
-recognizable live-secret formats are found. Always review the Git diff before
-committing.
+The updater uses `npx skills` in disposable **project-scoped** staging directories,
+without the global flag. It downloads all desired packages, adds missing eval
+scaffolds, checks for recognizable secrets, validates the proposed snapshot,
+then updates `skills/`, the unified manifest, and `community-lock.json` together
+with rollback on failure. Previous snapshots are kept under the ignored
+`.personal-skills-backups/` directory. Node.js, npm, and network access are needed.
 
-Three captured upstream packages currently use agent-specific frontmatter that
-the strict Codex validator does not recognize: `autobrowse`, `excel-automation`,
-and `figma-use`. Their metadata is intentionally preserved byte-for-byte; the
-repository validator accepts required `name` and `description` fields while
-retaining cross-agent extensions.
+Save/reconcile changes to the affected community packages and lock before
+updating; the updater refuses to overwrite dirty versions of those files. The
+editable desired manifest may have pending changes. Other personal skills and
+command content are retained. Existing global links see successfully updated
+content immediately; run `make install` to add or retire package links.
 
-To save an intentional change, edit the copy in this repository, run
-`make check`, then commit and push it:
+The repository's Git commit pins the actual complete snapshot. New updater runs
+also record a SHA-256 tree hash; older captured upstream hashes retain their
+original format. `git pull` and `make install` use the committed contents without
+fetching a newer community version. Review and commit upstream diffs deliberately.
+
+## Improve skills and record learning
+
+1. Edit a personal skill's `SKILL.md`, supporting `references/`, or scripts.
+2. Add a representative example and expected behavior under `evals/`.
+3. Try the workflow in the relevant harnesses; note tool-specific limitations.
+4. Run `make verify` and inspect `git diff`.
+5. Commit the reviewed changes. All managed links already use the edited files.
+
+There is no background learning or automatic commit. A reusable correction
+becomes durable when it is written into the canonical files and versioned.
+
+To add a skill, create `skills/<lowercase-hyphenated-name>/SKILL.md` with `name`
+and `description` frontmatter, plus an `evals/` directory. Then run:
 
 ```bash
-git add skills commands inventory
-git commit -m "Update agent skills"
+make catalog
+make verify
+make install
+make check
+```
+
+The same pattern works for a command: express the reusable instructions as a
+skill so all harnesses can invoke it. Add a relative alias in `commands/claude/`
+only when an existing legacy command needs to be preserved.
+
+Bulk `make capture` is retired and fails without changing files. It used to
+replace the repository from global copies, which conflicts with the repository
+being authoritative. To import an external skill, inspect and copy that selected
+package into `skills/<name>/`, record its provenance, and follow the add workflow.
+Do not copy entire global directories back over this repository.
+
+## Save reviewed changes
+
+```bash
+git status --short
+git diff --check
+git diff
+git add skills commands inventory scripts tests Makefile README.md .gitignore .agents/skills
+git commit -m "Update shared agent interactions"
 git push
 ```
 
-For the first publication of this new repository, establish the upstream with:
-
-```bash
-git add .
-git commit -m "Initialize personal skills repository"
-git push -u origin main
-```
-
-You can either edit the repository copy and run `make sync`, or intentionally
-edit/install locally and run `make capture`. Do not run `install` over an
-unreviewed local change; use `python3 scripts/skill_sync.py check` first.
-
-### Optional scheduled check
-
-A scheduled job should run `check`, not `install`, so background automation
-does not overwrite unreviewed local changes. For example, from this repository:
-
-```cron
-0 9 * * 1 cd /absolute/path/to/personal-skills && /usr/bin/python3 scripts/skill_sync.py check
-```
-
-## Adding a skill
-
-1. Create or install the skill under the appropriate agent's skills directory.
-2. Run `make capture` to add it to `skills/<lowercase-hyphenated-name>/` and
-   update the agent manifest.
-3. Keep `skills/<name>/evals/.gitkeep` until real evals exist.
-4. Put optional scripts, references, assets, or agent metadata beside it.
-5. Run `make validate` and `make test`.
-
-## Updating community inventories
-
-- The editable desired set is
-  [`inventory/community-skills.json`](inventory/community-skills.json).
-- Captured upstream revisions are generated in
-  [`inventory/community-lock.json`](inventory/community-lock.json) and
-  summarized in [`inventory/community-skills.md`](inventory/community-skills.md).
-- Marketplace-managed Claude plugins are recorded in
-  [`inventory/plugins.md`](inventory/plugins.md).
-
-For community skills, edit only the desired set and then run
-`make update-community && make capture`. Update the human-readable summary when
-useful. Do not commit caches, access tokens, marketplace checkouts, or
-machine-specific Claude/Codex configuration.
-
-## Before publishing
-
-This snapshot can include employer-specific skills, branded assets, and
-third-party code. Confirm that the GitHub repository is private or that you have
-permission to publish every captured package before pushing. In particular,
-review `twg-*`, `shl-brand`, and any bundled third-party licenses.
+The repo-local discovery link must be committed along with the source files so
+new clones receive it. Global links and backups are machine-local state.

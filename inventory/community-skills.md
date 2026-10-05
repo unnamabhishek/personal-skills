@@ -17,15 +17,16 @@ desired install set is `inventory/community-skills.json`.
 
 ## Maintenance
 
-Add or remove entries only in `inventory/community-skills.json`, then run
-`make update-community`. The command installs missing entries, refreshes existing
-entries from upstream, and removes entries deleted from the desired list.
+Add or remove entries in `inventory/community-skills.json`, then run
+`make update-community`. All entries target Codex, Claude, and Pi uniformly.
+The updater fetches into isolated project directories, validates the proposed
+snapshot, and updates repository content and the lock directly. It never runs
+an upstream installer against the global links.
 
-Run `make capture` afterward to snapshot the installed contents and regenerate
-`inventory/community-lock.json`. Community snapshots and the generated lock
-should not be manually edited. Use `make install-community` when you instead
-want to restore the exact versions pinned in the current Git checkout without
-contacting upstream repositories.
+Run `make verify`, review the diff, then run `make install` and `make check`.
+No capture step is needed. Use a normal Git pull and `make install` to use the
+repository-pinned contents without contacting upstream. The table above is the
+historical capture; the generated lock is authoritative for later updates.
 
 Items surfaced by plugins, internal tooling, or generated command adapters are
 not listed here; their lifecycle belongs to the corresponding plugin, tool, or

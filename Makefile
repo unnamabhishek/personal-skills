@@ -1,10 +1,18 @@
-.PHONY: capture validate check sync install-community check-community update-community test
+.PHONY: catalog capture validate verify install check sync install-community check-community update-community test
+
+catalog:
+	python3 scripts/skill_sync.py catalog
 
 capture:
 	python3 scripts/skill_sync.py capture
 
 validate:
 	python3 scripts/skill_sync.py validate
+
+verify: validate test
+
+install:
+	python3 scripts/skill_sync.py install
 
 check:
 	python3 scripts/skill_sync.py check
@@ -16,7 +24,7 @@ sync:
 	python3 scripts/skill_sync.py check
 
 install-community:
-	python3 scripts/skill_sync.py install-community
+	python3 scripts/skill_sync.py install
 
 check-community:
 	python3 scripts/skill_sync.py check-community

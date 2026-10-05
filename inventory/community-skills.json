@@ -4,32 +4,56 @@
     {
       "name": "autobrowse",
       "source": "browserbase/skills",
-      "agents": ["codex", "claude"]
+      "agents": [
+        "codex",
+        "claude",
+        "pi"
+      ]
     },
     {
       "name": "deepeval",
       "source": "confident-ai/deepeval",
-      "agents": ["codex", "claude"]
+      "agents": [
+        "codex",
+        "claude",
+        "pi"
+      ]
     },
     {
       "name": "excel-automation",
       "source": "claude-office-skills/skills",
-      "agents": ["codex", "claude"]
+      "agents": [
+        "codex",
+        "claude",
+        "pi"
+      ]
     },
     {
       "name": "figma-use",
       "source": "figma/mcp-server-guide",
-      "agents": ["codex", "claude"]
+      "agents": [
+        "codex",
+        "claude",
+        "pi"
+      ]
     },
     {
       "name": "find-skills",
       "source": "vercel-labs/skills",
-      "agents": ["codex", "claude"]
+      "agents": [
+        "codex",
+        "claude",
+        "pi"
+      ]
     },
     {
       "name": "typesafe-ai",
       "source": "typesafe-ai/skills",
-      "agents": ["codex", "claude"]
+      "agents": [
+        "codex",
+        "claude",
+        "pi"
+      ]
     }
   ]
 }
