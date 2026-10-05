@@ -2,7 +2,8 @@
 
 Snapshot of community skills intentionally downloaded through the cross-agent
 skills installer. Their current contents are captured under `skills/`; this
-file summarizes the generated `inventory/community-lock.json` as of 2026-09-25.
+file summarizes the generated `inventory/community-lock.json`, originally
+captured on 2026-09-25, with `frontend-design` added on 2026-10-05.
 These projects remain owned and licensed by their upstream authors. The editable
 desired install set is `inventory/community-skills.json`.
 
@@ -13,6 +14,7 @@ desired install set is `inventory/community-skills.json`.
 | `excel-automation` | [claude-office-skills/skills](https://github.com/claude-office-skills/skills) | `6b782ba55a18abcb612a0b1ae06a5b970be57a2e` | Installed for spreadsheet automation |
 | `figma-use` | [figma/mcp-server-guide](https://github.com/figma/mcp-server-guide) | `4ba2615050e8340a11b0f43f6eee21ce73ff1c56` | Installed for Figma MCP usage |
 | `find-skills` | [vercel-labs/skills](https://github.com/vercel-labs/skills) | `3013fdeb8a11b10b1eb795ec3ae8bfca38f7c26d` | Installed for community skill discovery |
+| `frontend-design` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design) | `266f7e61a968fc9156a8eabed8583d4af3c5c52ce625b7115c83c5cc31048a2a` | Added 2026-10-05 for shared frontend design guidance; upstream instructions and Apache 2.0 license preserved |
 | `typesafe-ai` | [typesafe-ai/skills](https://github.com/typesafe-ai/skills) | `678c375b883794bf4292715a43acbba5c84681aa` | Installed for TypeSafe AI workflows |
 
 ## Maintenance

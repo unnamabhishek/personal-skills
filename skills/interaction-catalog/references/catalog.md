@@ -21,6 +21,7 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `explore-codebase` | [SKILL.md](../../explore-codebase/SKILL.md) |
 | `figma-use` | [SKILL.md](../../figma-use/SKILL.md) |
 | `find-skills` | [SKILL.md](../../find-skills/SKILL.md) |
+| `frontend-design` | [SKILL.md](../../frontend-design/SKILL.md) |
 | `generate-synthetic-data` | [SKILL.md](../../generate-synthetic-data/SKILL.md) |
 | `interaction-catalog` | [SKILL.md](../SKILL.md) |
 | `langfuse` | [SKILL.md](../../langfuse/SKILL.md) |

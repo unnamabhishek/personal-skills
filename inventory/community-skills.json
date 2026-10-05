@@ -47,6 +47,15 @@
       ]
     },
     {
+      "name": "frontend-design",
+      "source": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design",
+      "agents": [
+        "codex",
+        "claude",
+        "pi"
+      ]
+    },
+    {
       "name": "typesafe-ai",
       "source": "typesafe-ai/skills",
       "agents": [

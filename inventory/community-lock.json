@@ -57,6 +57,18 @@
       "folder_hash": "3013fdeb8a11b10b1eb795ec3ae8bfca38f7c26d"
     },
     {
+      "name": "frontend-design",
+      "source": "https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design",
+      "agents": [
+        "codex",
+        "claude",
+        "pi"
+      ],
+      "skill_path": "SKILL.md",
+      "folder_hash": "266f7e61a968fc9156a8eabed8583d4af3c5c52ce625b7115c83c5cc31048a2a",
+      "hash_format": "sha256-tree"
+    },
+    {
       "name": "typesafe-ai",
       "source": "typesafe-ai/skills",
       "agents": [
