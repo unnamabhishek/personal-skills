@@ -43,10 +43,12 @@ instructions does not install the tools, MCP connectors, or runtimes they need.
 Plugin versions remain in `inventory/plugins.md`; plugin caches and credentials
 are managed by their owning harnesses.
 
-## Install globally
+## Install from this repository
+
+Run all commands from the repository root. Paths in this README are relative to
+that root; the installer handles harness-specific destinations.
 
 ```bash
-cd ~/Projects/personal-skills
 make verify
 python3 scripts/skill_sync.py install --dry-run
 make install
@@ -66,24 +68,23 @@ python3 scripts/skill_sync.py install --harnesses pi
 
 Scoped installation preserves other harnesses' files and journal entries. It
 does not create Pi-specific folders when only Codex and Claude are selected.
-Pi itself also discovers the shared `~/.agents/skills` location if launched.
+Pi itself can also discover the shared installation if launched.
 
-Depending on the selected harnesses, installation creates package symlinks in:
+The installer links selected harnesses to these repository sources:
 
-| Location | Purpose |
+| Repository path | Purpose |
 |---|---|
-| `~/.agents/skills/<name>` | Shared skill discovery, including Codex and Pi |
-| `~/.codex/skills/<name>` | Compatibility with existing Codex installations |
-| `~/.claude/skills/<name>` | Claude Code skills and command invocation |
-| `~/.pi/agent/skills/<name>` | Pi skill discovery |
-| `~/.claude/commands/<name>.md` | Existing command aliases to shared skills |
+| `skills/<name>/` | Canonical package shared by every selected harness |
+| `skills/<name>/SKILL.md` | Shared instructions, including command workflows |
+| `commands/claude/<name>.md` | Compatibility alias to the canonical command skill |
+| `.agents/skills` | Repo-local discovery link to `skills/` |
+| `scripts/skill_sync.py` | Harness destination mapping and installation behavior |
 
-Existing files at managed names are moved to
-`~/.personal-skills-backups/<timestamp>/` before linking. Unrelated skills,
-plugins, settings, credentials, and Codex's `.system` directory are left alone.
-The installation journal is `~/.personal-skills/install-state.json`. It lets
-subsequent installs retire only previously managed links when a package is
-removed. Installation rolls back its file moves if it fails.
+Existing files at managed names are backed up before linking. Unrelated skills,
+plugins, settings, credentials, and built-in skills are left alone. A machine-local
+installation journal lets subsequent installs retire only previously managed
+links when a package is removed. Installation rolls back its file moves if it
+fails. Use the dry run above to inspect destinations for the current machine.
 
 Keep this checkout available while using the skills. After moving the checkout,
 run `make install` again to refresh the absolute global links. Restart the harness
