@@ -40,8 +40,12 @@ Harnesses differ in how they discover bundled skills and how much of their skill
 list fits in context. Use `interaction-catalog` to find and open any of the
 versioned instructions by logical ID, including nested entries. Availability of
 instructions does not install the tools, MCP connectors, or runtimes they need.
-Plugin versions remain in `inventory/plugins.md`; plugin caches and credentials
-are managed by their owning harnesses.
+Plugin versions, upstream sources, installation steps, and runtime dependencies
+are recorded in [the plugin inventory](inventory/plugins.md). Update that
+inventory after intentional plugin installs, removals, or upgrades, then run
+`make verify` and commit the reviewed change. Plugin caches and authentication
+state remain managed by their owning harnesses; `make install` installs shared
+skill links and does not install plugins.
 
 ## Install from this repository
 
