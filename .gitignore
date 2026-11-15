@@ -12,4 +12,5 @@ coverage.xml
 .personal-skills-backups/
 .capture-*/
 .community-*/
+.import-*/
 .*.capture-backup/

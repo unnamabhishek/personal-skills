@@ -1,4 +1,11 @@
-.PHONY: catalog capture validate verify install check sync install-community check-community update-community test
+.PHONY: catalog capture validate verify install check sync install-community check-community update-community new-skills sync-new-skills test
+.DEFAULT_GOAL := catalog
+
+new-skills:
+	python3 scripts/skill_sync.py new-skills
+
+sync-new-skills:
+	python3 scripts/skill_sync.py sync-new-skills
 
 catalog:
 	python3 scripts/skill_sync.py catalog

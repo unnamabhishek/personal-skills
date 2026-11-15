@@ -282,6 +282,154 @@ class SkillSyncTests(unittest.TestCase):
             self.assertEqual(1, sync.main())
             self.assertIn("Bulk capture is retired", stderr.getvalue())
 
+    def test_discovery_lists_only_new_installed_packages_without_writing(self):
+        source = self.home / ".agents/skills"
+        self.skill("sample", "Different installed copy", source)
+        self.skill("new-skill", root=source)
+        self.skill(".hidden", root=source)
+        (source / "broken").symlink_to("missing")
+        sync.write_json(self.home / ".agents/.skill-lock.json", {"skills": {"new-skill": {"source": "owner/repo"}}})
+        before = self.snapshot()
+        with redirect_stdout(io.StringIO()) as output:
+            self.assertEqual(["new-skill"], list(sync.new_skills(self.repo, self.home)))
+            sync.list_new_skills(self.repo, self.home)
+        self.assertIn("new-skill\towner/repo", output.getvalue())
+        self.assertEqual(before, self.snapshot())
+        self.assertFalse((self.home / ".personal-skills").exists())
+
+    def test_selected_import_preserves_content_and_syncs_codex_claude(self):
+        source = self.home / ".agents/skills"
+        package = self.skill("new-skill", "Installed instructions", source)
+        shutil.rmtree(package / "evals")
+        (package / "reference.txt").write_text("Supporting content")
+        self.skill("nested", root=package / "bundled")
+        self.skill("unselected", root=source)
+        original = (package / "SKILL.md").read_bytes()
+        personal = self.repo / "skills/sample/SKILL.md"
+        personal.write_text(personal.read_text() + "Personal learning.\n")
+        personal_before = personal.read_bytes()
+        sync.write_json(self.home / ".agents/.skill-lock.json", {"skills": {"new-skill": {
+            "source": "owner/repo", "sourceType": "github", "skillPath": "skills/new-skill/SKILL.md", "skillFolderHash": "hash"
+        }}})
+        with redirect_stdout(io.StringIO()):
+            sync.sync_new_skills(self.repo, self.home, names=["new-skill"], harnesses=("codex", "claude"))
+        target = self.repo / "skills/new-skill"
+        self.assertEqual(original, (target / "SKILL.md").read_bytes())
+        self.assertEqual(personal_before, personal.read_bytes())
+        self.assertEqual("Supporting content", (target / "reference.txt").read_text())
+        self.assertTrue((target / "evals/.gitkeep").exists())
+        self.assertFalse((self.repo / "skills/unselected").exists())
+        self.assertFalse((self.home / ".pi").exists())
+        self.assertTrue(package.is_symlink())
+        self.assertEqual([], sync.check(self.repo, self.home, harnesses=("codex", "claude")))
+        self.assertIn("`new-skill/bundled/nested`", (self.repo / "skills/interaction-catalog/references/catalog.md").read_text())
+        entry = sync.read_json(self.repo / "inventory/local-skills.json")["skills"][0]
+        self.assertEqual("owner/repo", entry["source"])
+        self.assertEqual("local-snapshot", entry["kind"])
+        self.assertEqual([], sync.community_entries(self.repo))
+
+    def test_import_dry_run_leaves_repo_and_installed_package_unchanged(self):
+        package = self.skill("new-skill", root=self.home / ".agents/skills")
+        before = self.snapshot()
+        with redirect_stdout(io.StringIO()):
+            sync.sync_new_skills(self.repo, self.home, dry_run=True)
+        self.assertEqual(before, self.snapshot())
+        self.assertFalse(package.is_symlink())
+        self.assertFalse((self.home / ".personal-skills").exists())
+
+    def test_missing_or_existing_selection_fails_before_any_import(self):
+        self.skill("new-skill", root=self.home / ".agents/skills")
+        before = self.snapshot()
+        for name in ("missing", "sample"):
+            with self.assertRaisesRegex(ValueError, "Not a new installed skill"):
+                sync.sync_new_skills(self.repo, self.home, names=["new-skill", name])
+        self.assertEqual(before, self.snapshot())
+
+    def test_invalid_candidate_prevents_whole_import(self):
+        self.skill("a-valid", root=self.home / ".agents/skills")
+        bad = self.skill("z-invalid", root=self.home / ".agents/skills")
+        (bad / "SKILL.md").write_text("Missing frontmatter")
+        before = self.snapshot()
+        with redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, "frontmatter"):
+            sync.sync_new_skills(self.repo, self.home)
+        self.assertEqual(before, self.snapshot())
+        self.assertFalse((self.home / ".personal-skills").exists())
+
+    def test_import_rejects_external_and_recursive_directory_links(self):
+        package = self.skill("new-skill", root=self.home / ".agents/skills")
+        before = self.snapshot()
+        link = package / "linked"
+        for destination, error in ((self.repo / "skills/sample/SKILL.md", "external symlink"), (package, "directory symlinks")):
+            link.symlink_to(destination)
+            with redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, error):
+                sync.sync_new_skills(self.repo, self.home)
+            link.unlink()
+            self.assertEqual(before, self.snapshot())
+
+    def test_import_secret_guard_leaves_repository_unchanged(self):
+        self.skill("new-skill", "ghp_" + "a" * 36, self.home / ".agents/skills")
+        before = self.snapshot()
+        with redirect_stdout(io.StringIO()), self.assertRaisesRegex(ValueError, "Possible secrets"):
+            sync.sync_new_skills(self.repo, self.home)
+        self.assertEqual(before, self.snapshot())
+
+    def test_import_publish_failure_restores_catalog_and_removes_new_package(self):
+        self.skill("new-skill", root=self.home / ".agents/skills")
+        before = self.snapshot()
+        real = Path.rename
+
+        def fail_provenance(path, destination):
+            if ".import-" in str(path) and path.name == "local-skills.json":
+                raise OSError("simulated publication failure")
+            return real(path, destination)
+
+        with mock.patch.object(Path, "rename", fail_provenance), redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(OSError, "publication failure"):
+                sync.sync_new_skills(self.repo, self.home)
+        self.assertEqual(before, self.snapshot())
+        self.assertFalse((self.repo / "skills/new-skill").exists())
+
+    def test_import_can_resume_linking_after_install_failure(self):
+        self.skill("new-skill", root=self.home / ".agents/skills")
+        with mock.patch.object(sync, "install", side_effect=OSError("link failure")), redirect_stdout(io.StringIO()):
+            with self.assertRaisesRegex(OSError, "link failure"):
+                sync.sync_new_skills(self.repo, self.home)
+        self.assertEqual([], sync.validate(self.repo))
+        before = self.snapshot()
+        with redirect_stdout(io.StringIO()):
+            sync.sync_new_skills(self.repo, self.home)
+            sync.sync_new_skills(self.repo, self.home)
+        self.assertEqual(before, self.snapshot())
+        self.assertEqual([], sync.check(self.repo, self.home))
+
+    def test_custom_source_does_not_claim_global_installer_metadata(self):
+        source = self.root / "custom"
+        self.skill("new-skill", root=source)
+        sync.write_json(self.home / ".agents/.skill-lock.json", {"skills": {"new-skill": {"source": "wrong/repo"}}})
+        with redirect_stdout(io.StringIO()):
+            sync.sync_new_skills(self.repo, self.home, source_dir=source)
+        entry = sync.read_json(self.repo / "inventory/local-skills.json")["skills"][0]
+        self.assertNotIn("source", entry)
+        self.assertEqual("skills/new-skill", entry["path"])
+
+    def test_missing_source_and_malformed_installer_lock(self):
+        self.assertEqual({}, sync.new_skills(self.repo, self.home))
+        with self.assertRaisesRegex(ValueError, "does not exist"):
+            sync.new_skills(self.repo, self.home, self.root / "absent")
+        self.skill("new-skill", root=self.home / ".agents/skills")
+        (self.home / ".agents/.skill-lock.json").write_text("invalid json")
+        with redirect_stdout(io.StringIO()):
+            sync.sync_new_skills(self.repo, self.home)
+        entry = sync.read_json(self.repo / "inventory/local-skills.json")["skills"][0]
+        self.assertNotIn("source", entry)
+
+    def test_sync_cli_defaults_to_codex_claude(self):
+        self.skill("new-skill", root=self.home / ".agents/skills")
+        args = [str(SCRIPT), "sync-new-skills", "--home", str(self.home)]
+        with mock.patch.object(sync, "REPO_ROOT", self.repo), mock.patch.object(sys, "argv", args), redirect_stdout(io.StringIO()):
+            self.assertEqual(0, sync.main())
+        self.assertEqual(["codex", "claude"], sync.installation_state(self.home)["harnesses"])
+
 
 if __name__ == "__main__":
     unittest.main()

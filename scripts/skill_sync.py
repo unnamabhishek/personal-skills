@@ -291,6 +291,177 @@ def find_secrets(root: Path) -> list[str]:
     return findings
 
 
+def new_skills(repo: Path, home: Path, source_dir: Path | None = None) -> dict[str, Path]:
+    """Discover installed packages absent from the authoritative repository."""
+    source = source_dir if source_dir is not None else home / ".agents/skills"
+    if not source.exists():
+        if source_dir is not None:
+            raise ValueError(f"Skill source directory does not exist: {source}")
+        return {}
+    if not source.is_dir():
+        raise ValueError(f"Skill source is not a directory: {source}")
+    result = {}
+    for path in sorted(source.iterdir()):
+        if path.name.startswith("."):
+            continue
+        target = repo / "skills" / path.name
+        if target.exists() or target.is_symlink():
+            continue
+        if path.is_symlink() and not path.exists():
+            print(f"SKIP broken link: {path}")
+        elif path.is_dir() and (path / "SKILL.md").is_file():
+            if NAME.fullmatch(path.name):
+                result[path.name] = path
+            else:
+                print(f"SKIP invalid package name: {path.name}")
+    return result
+
+
+def installer_metadata(home: Path) -> dict:
+    path = home / ".agents/.skill-lock.json"
+    if not path.is_file():
+        return {}
+    try:
+        value = read_json(path).get("skills", {})
+        if not isinstance(value, dict):
+            raise ValueError("skills must be an object")
+        return value
+    except (OSError, ValueError, AttributeError) as error:
+        print(f"NOTE: installer provenance unavailable: {error}")
+        return {}
+
+
+def list_new_skills(repo: Path, home: Path, source_dir: Path | None = None) -> None:
+    found = new_skills(repo, home, source_dir)
+    metadata = installer_metadata(home) if source_dir is None else {}
+    if not found:
+        print("No new installed skills found outside the repository catalog.")
+        return
+    print("SKILL\tINSTALLER SOURCE")
+    for name in found:
+        entry = metadata.get(name, {})
+        source = entry.get("source") if isinstance(entry, dict) else None
+        print(f"{name}\t{source or 'local snapshot (upstream unknown)'}")
+    print(f"{len(found)} new skill(s). Use sync-new-skills to import and link them; --skills selects names.")
+
+
+def publish_snapshot(repo: Path, staged_repo: Path, changed: list[str]) -> Path:
+    """Publish staged paths, restoring all previous paths if any move fails."""
+    backup = repo / ".personal-skills-backups" / stamp()
+    moved = []
+    placed = []
+    try:
+        for relative in changed:
+            target = repo / relative
+            if target.exists() or target.is_symlink():
+                saved = backup / relative
+                saved.parent.mkdir(parents=True, exist_ok=True)
+                target.rename(saved)
+                moved.append((target, saved))
+            target.parent.mkdir(parents=True, exist_ok=True)
+            (staged_repo / relative).rename(target)
+            placed.append(target)
+    except Exception:
+        for target in reversed(placed):
+            if target.is_dir() and not target.is_symlink():
+                shutil.rmtree(target)
+            else:
+                target.unlink()
+        for target, saved in reversed(moved):
+            saved.rename(target)
+        raise
+    return backup
+
+
+def sync_new_skills(repo: Path, home: Path, dry_run: bool = False,
+                    harnesses: tuple[str, ...] = HARNESSES,
+                    names: list[str] | None = None, source_dir: Path | None = None) -> None:
+    require_valid(repo)
+    found = new_skills(repo, home, source_dir)
+    selected = sorted(set(names)) if names is not None else list(found)
+    missing = set(selected) - found.keys()
+    if missing:
+        raise ValueError("Not a new installed skill (missing or already in repository): " + ", ".join(sorted(missing)))
+    if not selected:
+        print("No new installed skills to import; checking existing harness links.")
+    else:
+        # Staging preserves personal edits and never copies global folders over
+        # existing repository packages. The installer runs only after validation.
+        metadata = installer_metadata(home) if source_dir is None else {}
+        with tempfile.TemporaryDirectory(prefix=".import-", dir=repo) as temporary:
+            staged = Path(temporary)
+            for directory in ("skills", "commands", "inventory"):
+                shutil.copytree(repo / directory, staged / directory, symlinks=True)
+            provenance = staged / "inventory/local-skills.json"
+            record = read_json(provenance) if provenance.exists() else {"version": 1, "skills": []}
+            if record.get("version") != 1 or not isinstance(record.get("skills"), list):
+                raise ValueError("Invalid inventory/local-skills.json")
+            entries = {entry["name"]: entry for entry in record["skills"]}
+            for name in selected:
+                source = found[name].resolve(strict=True)
+                for path in source.rglob("*"):
+                    if path.is_symlink():
+                        try:
+                            resolved = path.resolve(strict=True)
+                        except (OSError, RuntimeError) as error:
+                            raise ValueError(f"Cannot import broken or cyclic symlink: {path}") from error
+                        if not resolved.is_relative_to(source):
+                            raise ValueError(f"Cannot import external symlink: {path}")
+                        if resolved.is_dir():
+                            raise ValueError(f"Expand directory symlinks before importing: {path}")
+                target = staged / "skills" / name
+                shutil.copytree(source, target, symlinks=False,
+                                ignore=shutil.ignore_patterns(*IGNORED, "node_modules", "*.pyc", "*.pyo"))
+                for skill in target.rglob("SKILL.md"):
+                    evals = skill.parent / "evals"
+                    evals.mkdir(exist_ok=True)
+                    if not any(evals.iterdir()):
+                        (evals / ".gitkeep").touch()
+                findings = find_secrets(target)
+                if findings:
+                    raise ValueError(f"Possible secrets in {name}: " + "; ".join(findings))
+                upstream = metadata.get(name, {})
+                upstream = upstream if isinstance(upstream, dict) else {}
+                entry = {"name": name, "path": f"skills/{name}", "imported_at": datetime.now(timezone.utc).isoformat(),
+                         "kind": "local-snapshot", "skill_sha256": hashlib.sha256((target / "SKILL.md").read_bytes()).hexdigest()}
+                # Capture reported provenance without enrolling in upstream
+                # updates or storing machine-specific source paths.
+                for key, field in (("source", "source"), ("sourceType", "source_type"),
+                                   ("skillPath", "upstream_skill_path"), ("skillFolderHash", "upstream_folder_hash")):
+                    value = upstream.get(key)
+                    if isinstance(value, str) and value and not value.startswith(("/", "~", "file:")):
+                        entry[field] = value
+                entries[name] = entry
+                print(f"{'Would import' if dry_run else 'Staged'}: {name} -> skills/{name}/")
+            write_json(provenance, {"version": 1, "skills": [entries[key] for key in sorted(entries)]})
+            findings = find_secrets(staged / "inventory")
+            if findings:
+                raise ValueError("Possible secrets in import provenance: " + "; ".join(findings))
+            refresh_catalog(staged)
+            require_valid(staged)
+            if dry_run:
+                print(f"Dry run: would import {len(selected)} skill(s) and sync {', '.join(harnesses)}. No changes saved.")
+                return
+            # Recheck just before publishing; never replace a newly created
+            # canonical package, including a broken link, with an imported copy.
+            for name in selected:
+                target = repo / "skills" / name
+                if target.exists() or target.is_symlink():
+                    raise ValueError(f"Repository package appeared during import: {target}")
+            publish_snapshot(repo, staged, [*[f"skills/{name}" for name in selected],
+                             "inventory/agent-skills.json", "skills/interaction-catalog/references/catalog.md",
+                             "inventory/local-skills.json"])
+        print(f"Imported {len(selected)} skill(s). Review the Git diff before committing.")
+    # If linking fails, the validated repository import remains available. A
+    # retry without --skills (or make install) resumes the installation safely.
+    install(repo, home, dry_run, harnesses)
+    if not dry_run:
+        errors = check(repo, home, harnesses=harnesses)
+        if errors:
+            raise ValueError("\n".join(errors))
+        print("Imported skills and managed harness links are verified.")
+
+
 def fetch_skill(entry: dict, stage: Path) -> Path:
     # Project scope in a disposable directory: never run an upstream installer
     # against global symlinks into the canonical repository.
@@ -366,44 +537,36 @@ def update_community(repo: Path, dry_run: bool = False) -> None:
         # All downloads and validation succeeded. Replace the snapshot with a
         # rollback journal; global links continue pointing at stable repo paths.
         changed = ["skills", "inventory/community-lock.json", "inventory/agent-skills.json"]
-        backup = repo / ".personal-skills-backups" / stamp()
-        moved = []
-        placed = []
-        try:
-            for relative in changed:
-                target = repo / relative
-                saved = backup / relative
-                saved.parent.mkdir(parents=True, exist_ok=True)
-                target.rename(saved)
-                moved.append((target, saved))
-                (staged_repo / relative).rename(target)
-                placed.append(target)
-        except Exception:
-            for target in reversed(placed):
-                if target.is_dir():
-                    shutil.rmtree(target)
-                else:
-                    target.unlink()
-            for target, saved in reversed(moved):
-                saved.rename(target)
-            raise
+        backup = publish_snapshot(repo, staged_repo, changed)
         print(f"Updated repository snapshot and lock. Previous snapshot: {backup}")
         print("Review git diff, then run make install to add/retire global links. No capture step is needed.")
 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("action", choices=("catalog", "capture", "validate", "install", "check", "install-community", "update-community", "check-community"))
+    parser.add_argument("action", choices=("catalog", "capture", "validate", "install", "check", "install-community", "update-community", "check-community", "new-skills", "sync-new-skills"))
     parser.add_argument("--home", type=Path, default=Path.home(), help="home to install into (use a temporary directory for testing)")
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--skills", nargs="+", help="import only these newly discovered names (sync-new-skills)")
+    parser.add_argument("--source-dir", type=Path, help="override the installed skill directory for new-skills/sync-new-skills")
     parser.add_argument("--harnesses", nargs="+", choices=HARNESSES,
                         help="target harnesses; defaults to previously installed harnesses, or codex claude on first install")
     args = parser.parse_args()
+    if args.skills is not None and args.action != "sync-new-skills":
+        parser.error("--skills is only supported by sync-new-skills")
+    if args.source_dir is not None and args.action not in ("new-skills", "sync-new-skills"):
+        parser.error("--source-dir is only supported by new-skills/sync-new-skills")
     repo, home = REPO_ROOT.resolve(), args.home.expanduser().resolve()
     try:
         if args.action == "capture":
             raise ValueError("Bulk capture is retired: the repository owns the files. Edit skills/ directly; import a selected external skill into skills/<name>/, review it, then run make catalog and make validate.")
-        if args.action == "catalog":
+        if args.action == "new-skills":
+            list_new_skills(repo, home, args.source_dir.expanduser().resolve() if args.source_dir else None)
+        elif args.action == "sync-new-skills":
+            harnesses = tuple(args.harnesses or installation_state(home).get("harnesses") or ("codex", "claude"))
+            sync_new_skills(repo, home, args.dry_run, harnesses, args.skills,
+                            args.source_dir.expanduser().resolve() if args.source_dir else None)
+        elif args.action == "catalog":
             refresh_catalog(repo)
         elif args.action == "validate":
             require_valid(repo)

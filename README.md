@@ -23,6 +23,7 @@ inventory/
   community-skills.json     Desired upstream sources (editable)
   community-lock.json       Captured upstream metadata and snapshot hashes
   community-skills.md       Human-readable provenance
+  local-skills.json         Import history and reported installer provenance (when used)
   plugins.md                Harness-specific plugin versions and sources
 scripts/skill_sync.py       Catalog, validation, global links, and staged updates
 ```
@@ -122,6 +123,8 @@ References: [Codex skills](https://learn.chatgpt.com/docs/build-skills),
 | Install/refresh global links | `make install` |
 | Verify every managed global link | `make check` |
 | Pull, validate, install, and check | `make sync` |
+| List newly installed skills missing from the repo | `make new-skills` |
+| Import new installed skills and sync harness links | `make sync-new-skills` |
 | Preview community upstream updates | `python3 scripts/skill_sync.py update-community --dry-run` |
 | Fetch community updates into the repo | `make update-community` |
 | Check links for community packages | `make check-community` |
@@ -130,6 +133,46 @@ References: [Codex skills](https://learn.chatgpt.com/docs/build-skills),
 run every skill's behavioral evals or prove that all external dependencies work.
 `install-community` remains an alias for the unified installation; it does not
 create a second set of copies or fetch from upstream.
+
+## Import newly installed skills
+
+After installing a skill with `npx skills`, discover packages in its shared
+global skill directory that are missing from `skills/`:
+
+```bash
+make new-skills
+python3 scripts/skill_sync.py sync-new-skills --dry-run
+make sync-new-skills
+make verify
+make check
+```
+
+Discovery reads installed packages, not npm's executable cache. Only new package
+names are imported; existing repository skills are never overwritten by imports.
+To select specific packages or harnesses:
+
+```bash
+python3 scripts/skill_sync.py sync-new-skills --skills my-new-skill --dry-run
+python3 scripts/skill_sync.py sync-new-skills --skills my-new-skill --harnesses codex claude
+```
+
+Both commands accept `--source-dir <directory>` for skills installed elsewhere.
+By default, sync uses the previously installed harnesses, or Codex and Claude
+Code on first installation. It stages the selected packages, adds missing eval
+scaffolds, validates the result, refreshes the catalog, and installs and checks
+the shared links. Existing destination files are backed up before linking.
+Broken or external symlinks are rejected; directory symlinks inside a package
+must be expanded before import.
+
+`inventory/local-skills.json` records the import and any available installer
+source metadata. Missing metadata means the upstream is unknown; imported
+packages are not automatically enrolled in `make update-community`. Review
+their source before adding them to `inventory/community-skills.json`.
+
+An import validation failure leaves the repository unchanged. If linking fails
+after a successful import, the imported files remain; rerun `make install` and
+`make check` after resolving the failure. Sync does not commit or push. Review
+and save the result using the commands under **Save reviewed changes** below.
 
 ## Update community content
 
@@ -192,8 +235,9 @@ only when an existing legacy command needs to be preserved.
 
 Bulk `make capture` is retired and fails without changing files. It used to
 replace the repository from global copies, which conflicts with the repository
-being authoritative. To import an external skill, inspect and copy that selected
-package into `skills/<name>/`, record its provenance, and follow the add workflow.
+being authoritative. Use `make new-skills` and
+`python3 scripts/skill_sync.py sync-new-skills --skills <name>` to import selected
+installed packages instead.
 Do not copy entire global directories back over this repository.
 
 ## Save reviewed changes
