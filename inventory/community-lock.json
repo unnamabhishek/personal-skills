@@ -10,7 +10,8 @@
         "pi"
       ],
       "skill_path": "skills/autobrowse/SKILL.md",
-      "folder_hash": "0567025052d402028858de73fe397c72298d6d49"
+      "folder_hash": "1f07ed9cccc5332c4ae1c6eac0104497cfbde63ed57a26c691d28ed3e044d71a",
+      "hash_format": "sha256-tree"
     },
     {
       "name": "deepeval",
@@ -21,7 +22,8 @@
         "pi"
       ],
       "skill_path": "skills/deepeval/SKILL.md",
-      "folder_hash": "fa2428181c528b8c3440755c04f7421598745d7f"
+      "folder_hash": "38f93dbd97130d7263791a15f88fd5874bee641dea74db24a074a7e5339214d4",
+      "hash_format": "sha256-tree"
     },
     {
       "name": "excel-automation",
@@ -32,7 +34,8 @@
         "pi"
       ],
       "skill_path": "excel-automation/SKILL.md",
-      "folder_hash": "6b782ba55a18abcb612a0b1ae06a5b970be57a2e"
+      "folder_hash": "f65e5a65292612988e447e32cacef764032f272b3f1cb4a2374b10397c7e77a6",
+      "hash_format": "sha256-tree"
     },
     {
       "name": "figma-use",
@@ -43,7 +46,8 @@
         "pi"
       ],
       "skill_path": "skills/figma-use/SKILL.md",
-      "folder_hash": "4ba2615050e8340a11b0f43f6eee21ce73ff1c56"
+      "folder_hash": "398cd8d4898ddaebedaac7216de3439bfb40c1fb437c570d1bcc412446b47cf3",
+      "hash_format": "sha256-tree"
     },
     {
       "name": "find-skills",
@@ -54,7 +58,8 @@
         "pi"
       ],
       "skill_path": "skills/find-skills/SKILL.md",
-      "folder_hash": "3013fdeb8a11b10b1eb795ec3ae8bfca38f7c26d"
+      "folder_hash": "461342962d67504fc31eee0c0e46e37666ccb1ff49302821c20cc100f3c49c9c",
+      "hash_format": "sha256-tree"
     },
     {
       "name": "frontend-design",
@@ -77,7 +82,8 @@
         "pi"
       ],
       "skill_path": "skills/typesafe-ai/SKILL.md",
-      "folder_hash": "678c375b883794bf4292715a43acbba5c84681aa"
+      "folder_hash": "6f33c80a84c0abd931d8554c9cd01225bb38197950abc23777b89ce3e50f16c3",
+      "hash_format": "sha256-tree"
     }
   ]
 }
