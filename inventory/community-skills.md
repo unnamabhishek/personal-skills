@@ -17,6 +17,19 @@ desired install set is `inventory/community-skills.json`.
 | `frontend-design` | [anthropics/claude-plugins-official](https://github.com/anthropics/claude-plugins-official/tree/main/plugins/frontend-design) | `266f7e61a968fc9156a8eabed8583d4af3c5c52ce625b7115c83c5cc31048a2a` | Added 2026-10-05 for shared frontend design guidance; upstream instructions and Apache 2.0 license preserved |
 | `typesafe-ai` | [typesafe-ai/skills](https://github.com/typesafe-ai/skills) | `678c375b883794bf4292715a43acbba5c84681aa` | Installed for TypeSafe AI workflows |
 
+## Additional local imports
+
+`create-rfc` was imported from the existing local installation on 2026-11-15
+into `skills/create-rfc/`. Its metadata declares author `chalk` and version
+`1.0.0`. The instructions were preserved byte-for-byte; only the required
+`evals/` scaffold was added. The source installer lockfile had no entry for this
+skill, so its upstream repository and license have not been verified. It is
+versioned as a local snapshot and is not yet included in automatic community
+updates.
+
+Imported `SKILL.md` SHA-256:
+`faa3345ce038270a55b95d08fcd5c4288c554bc9869fed0ee0c0466f8f33c1b1`.
+
 ## Maintenance
 
 Add or remove entries in `inventory/community-skills.json`, then run

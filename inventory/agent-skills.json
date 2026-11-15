@@ -11,6 +11,7 @@
     "code-qa",
     "code-style",
     "create-plan",
+    "create-rfc",
     "cyclomatic-complexity",
     "deepeval",
     "error-discovery",

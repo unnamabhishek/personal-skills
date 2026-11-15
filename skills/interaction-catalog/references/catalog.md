@@ -11,6 +11,7 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `code-qa` | [SKILL.md](../../code-qa/SKILL.md) |
 | `code-style` | [SKILL.md](../../code-style/SKILL.md) |
 | `create-plan` | [SKILL.md](../../create-plan/SKILL.md) |
+| `create-rfc` | [SKILL.md](../../create-rfc/SKILL.md) |
 | `cyclomatic-complexity` | [SKILL.md](../../cyclomatic-complexity/SKILL.md) |
 | `deepeval` | [SKILL.md](../../deepeval/SKILL.md) |
 | `error-discovery` | [SKILL.md](../../error-discovery/SKILL.md) |
