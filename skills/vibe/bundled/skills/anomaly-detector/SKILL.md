@@ -1,12 +1,15 @@
 ---
 name: anomaly-detector
-description: |
-  Detect outliers, spikes, rare events, and abnormal records in tabular or time-series data.
+description: 'Detect outliers, spikes, rare events, and abnormal records in tabular or time-series data.
+
   Use when the task is anomaly detection or suspicious-pattern review, not generic data-quality linting or full ML pipeline ownership.
-allowed-tools: Read, Write, Edit, Bash, Grep
-version: 1.0.0
+
+  '
+allowed-tools: Read Write Edit Bash Grep
 license: MIT
-author: Jeremy Longshore <jeremy@intentsolutions.io>
+metadata:
+  legacy-version: 1.0.0
+  legacy-author: Jeremy Longshore <jeremy@intentsolutions.io>
 ---
 
 # Anomaly Detector

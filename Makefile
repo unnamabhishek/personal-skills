@@ -1,4 +1,4 @@
-.PHONY: catalog capture validate verify install check sync install-community check-community update-community new-skills sync-new-skills test
+.PHONY: catalog capture validate verify install check sync install-community check-community update-community new-skills sync-new-skills test audit cleanup
 .DEFAULT_GOAL := catalog
 
 new-skills:
@@ -19,25 +19,27 @@ validate:
 verify: validate test
 
 install:
-	python3 scripts/skill_sync.py install
+	./skillsctl install-from-repo --use-checkout
 
 check:
-	python3 scripts/skill_sync.py check
+	./skillsctl check-local
 
 sync:
-	git pull --ff-only
-	python3 scripts/skill_sync.py validate
-	python3 scripts/skill_sync.py install
-	python3 scripts/skill_sync.py check
+	./skillsctl install-from-repo
 
-install-community:
-	python3 scripts/skill_sync.py install
+install-community: install
 
 check-community:
 	python3 scripts/skill_sync.py check-community
 
 update-community:
-	python3 scripts/skill_sync.py update-community
+	./skillsctl pull-upstream
+
+audit:
+	./skillsctl audit-catalog
+
+cleanup:
+	./skillsctl cleanup
 
 test:
 	python3 -m unittest discover -s tests -v

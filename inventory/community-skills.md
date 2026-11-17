@@ -4,8 +4,9 @@ Snapshot of community skills intentionally downloaded through the cross-agent
 skills installer. Their current contents are captured under `skills/`; this
 file summarizes the generated `inventory/community-lock.json`, originally
 captured on 2026-09-25, with `frontend-design` added on 2026-10-05.
-These projects remain owned and licensed by their upstream authors. The editable
-desired install set is `inventory/community-skills.json`.
+These projects remain owned and licensed by their upstream authors. This is
+historical import evidence. The active source/maintenance policy is now
+`inventory/skill-policy.json`; immutable checkpoints are in `inventory/source-lock.json`.
 
 | Skill | Upstream | Installed folder hash | Purpose/status |
 |---|---|---|---|
@@ -19,30 +20,33 @@ desired install set is `inventory/community-skills.json`.
 
 ## Additional local imports
 
-`create-rfc` was imported from the existing local installation on 2026-11-15
-into `skills/create-rfc/`. Its metadata declares author `chalk` and version
-`1.0.0`. The instructions were preserved byte-for-byte; only the required
-`evals/` scaffold was added. The source installer lockfile had no entry for this
-skill, so its upstream repository and license have not been verified. It is
-versioned as a local snapshot and is not yet included in automatic community
-updates.
+`create-rfc` was imported from the local installation on 2026-11-15 with author
+`chalk`, version `1.0.0`, and no installer source record. On 2026-11-17 the owner
+supplied the exact source:
+[jerelvelarde/chalk-skills, skills/create-rfc](https://github.com/jerelvelarde/chalk-skills/tree/main/skills/create-rfc)
+([discovery page](https://skills.rest/skill/create-rfc-jerelvelarde)).
+
+The Agent Skills normalized payload was verified against upstream commit
+`831619d9a5ddbce077f3433edd88d78d62c5c042`. Its policy is now
+`community-origin` / `community-maintained`, with a source lock enabling
+`./skillsctl pull-upstream --skill create-rfc`. Normalization changed frontmatter
+representation while preserving the instruction body and attribution.
+The hash below identifies the original import, not the normalized current file.
 
 Imported `SKILL.md` SHA-256:
 `faa3345ce038270a55b95d08fcd5c4288c554bc9869fed0ee0c0466f8f33c1b1`.
 
 ## Maintenance
 
-Add or remove entries in `inventory/community-skills.json`, then run
-`make update-community`. All entries target Codex, Claude, and Pi uniformly.
-The updater fetches into isolated project directories, validates the proposed
-snapshot, and updates repository content and the lock directly. It never runs
-an upstream installer against the global links.
+Use `./skillsctl register` for explicit source admission and
+`./skillsctl pull-upstream` for updates. Community-maintained content refreshes
+only from a verified baseline; community-origin/self-maintained content produces
+a review. Old folder hashes in this table are not assumed to be Git revisions.
 
-Run `make verify`, review the diff, then run `make install` and `make check`.
-No capture step is needed. Use a normal Git pull and `make install` to use the
-repository-pinned contents without contacting upstream. The table above is the
-historical capture; the generated lock is authoritative for later updates.
+Run `make catalog` and `make verify`, review and publish a contributor branch,
+then install the merged shared revision with `./skillsctl install-from-repo`.
+`make install` is the explicit development-link alternative. See [the command
+reference](../README.md) for baseline initialization, review receipts, and cleanup.
 
-Items surfaced by plugins, internal tooling, or generated command adapters are
-not listed here; their lifecycle belongs to the corresponding plugin, tool, or
-repository-owned command.
+Plugin-owned tools and configuration retain their separate lifecycle; see
+[the plugin inventory](plugins.md).

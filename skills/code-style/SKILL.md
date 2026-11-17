@@ -1,7 +1,8 @@
 ---
 name: code-style
 description: Reformat code to match personal style preferences
-argument-hint: [file or directory path]
+metadata:
+  legacy-argument-hint: '["file or directory path"]'
 ---
 
 Reformat the code at the path supplied with this invocation to match the following style preferences. If no path is given, apply to all source files in the current directory.

@@ -1,17 +1,18 @@
 ---
 name: create-rfc
 description: Create a Request for Comments document when the user asks to propose a significant technical change, write an RFC, start a design review, or get cross-team input on a technical decision
-author: chalk
-version: "1.0.0"
-metadata-version: "3"
-allowed-tools: Read, Glob, Write, Grep
-argument-hint: "[proposal title or technical problem to solve]"
-read-only: false
-destructive: false
-idempotent: false
-open-world: false
-user-invocable: true
-tags: docs, rfc, architecture
+allowed-tools: Read Glob Write Grep
+metadata:
+  legacy-author: chalk
+  legacy-version: 1.0.0
+  legacy-metadata-version: '3'
+  legacy-argument-hint: '[proposal title or technical problem to solve]'
+  legacy-read-only: 'false'
+  legacy-destructive: 'false'
+  legacy-idempotent: 'false'
+  legacy-open-world: 'false'
+  legacy-user-invocable: 'true'
+  legacy-tags: docs, rfc, architecture
 ---
 
 # Create RFC

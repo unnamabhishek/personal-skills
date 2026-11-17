@@ -1,12 +1,15 @@
 ---
 name: feature-importance-analyzer
-description: |
-  Explain which features drive a trained model's predictions.
+description: 'Explain which features drive a trained model''s predictions.
+
   Use after a model exists and you need ranking, pruning, or interpretation; not for raw feature engineering or leakage checking.
-allowed-tools: Read, Write, Edit, Bash(python:*), Bash(pip:*)
-version: 1.0.0
+
+  '
+allowed-tools: Read Write Edit Bash(python:*) Bash(pip:*)
 license: MIT
-author: Jeremy Longshore <jeremy@intentsolutions.io>
+metadata:
+  legacy-version: 1.0.0
+  legacy-author: Jeremy Longshore <jeremy@intentsolutions.io>
 ---
 
 # Feature Importance Analyzer

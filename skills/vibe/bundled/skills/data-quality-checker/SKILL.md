@@ -1,12 +1,15 @@
 ---
 name: data-quality-checker
-description: |
-  Validate dataset completeness and basic correctness before downstream analysis.
+description: 'Validate dataset completeness and basic correctness before downstream analysis.
+
   Use for nulls, duplicates, schema drift, range checks, and column-level sanity reviews; not for anomaly detection or ML evaluation.
-allowed-tools: Read, Write, Edit, Bash, Grep
-version: 1.0.0
+
+  '
+allowed-tools: Read Write Edit Bash Grep
 license: MIT
-author: Jeremy Longshore <jeremy@intentsolutions.io>
+metadata:
+  legacy-version: 1.0.0
+  legacy-author: Jeremy Longshore <jeremy@intentsolutions.io>
 ---
 
 # Data Quality Checker

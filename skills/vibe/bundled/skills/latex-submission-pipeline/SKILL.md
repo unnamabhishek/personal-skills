@@ -1,7 +1,7 @@
 ---
 name: latex-submission-pipeline
-description: "LaTeX submission pipeline: templates, local build (latexmk), bibliography (bibtex/biber), lint (chktex), formatting (latexindent), CI build (GitHub Actions), and submission zip packaging."
-allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
+description: 'LaTeX submission pipeline: templates, local build (latexmk), bibliography (bibtex/biber), lint (chktex), formatting (latexindent), CI build (GitHub Actions), and submission zip packaging.'
+allowed-tools: Read Write Edit Bash Grep Glob
 ---
 
 # LaTeX Submission Pipeline（LaTeX 投稿工程链）

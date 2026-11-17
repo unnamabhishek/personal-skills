@@ -1,15 +1,16 @@
 ---
 name: statistics-math
 description: Statistics, probability, linear algebra, and mathematical foundations for data science
-sasmp_version: "1.3.0"
-bonded_agent: 04-data-scientist
-bond_type: PRIMARY_BOND
-skill_version: "2.0.0"
-last_updated: "2025-01"
-complexity: foundational
-estimated_mastery_hours: 120
-prerequisites: []
-unlocks: [machine-learning, deep-learning, data-engineering]
+metadata:
+  legacy-sasmp_version: 1.3.0
+  legacy-bonded_agent: 04-data-scientist
+  legacy-bond_type: PRIMARY_BOND
+  legacy-skill_version: 2.0.0
+  legacy-last_updated: 2025-01
+  legacy-complexity: foundational
+  legacy-estimated_mastery_hours: '120'
+  legacy-prerequisites: '[]'
+  legacy-unlocks: '["machine-learning", "deep-learning", "data-engineering"]'
 ---
 
 # Statistics & Mathematics

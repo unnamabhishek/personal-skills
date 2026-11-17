@@ -1,7 +1,7 @@
 ---
 name: slides-as-code
-description: "Build research slides with text-first source (Slidev/Marp/Reveal/Quarto) and reproducible export (PDF). Includes structure, figure reuse rules, and quality checklist for top-tier scientific presentations."
-allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
+description: Build research slides with text-first source (Slidev/Marp/Reveal/Quarto) and reproducible export (PDF). Includes structure, figure reuse rules, and quality checklist for top-tier scientific presentations.
+allowed-tools: Read Write Edit Bash Grep Glob
 ---
 
 # Slides as Code（顶级科研汇报的可复现幻灯片）

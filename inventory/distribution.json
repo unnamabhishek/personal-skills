@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "remote": "origin",
+  "branch": "main",
+  "publish_mode": "topic-branch",
+  "python": ">=3.11",
+  "catalog_policy_version": 1
+}

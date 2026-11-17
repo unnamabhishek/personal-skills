@@ -7,52 +7,52 @@ Bundled entries can be opened directly even when a harness does not list them.
 | Logical ID | Instructions |
 |---|---|
 | `autobrowse` | [SKILL.md](../../autobrowse/SKILL.md) |
-| `build-review-interface` | [SKILL.md](../../build-review-interface/SKILL.md) |
+| `build-review-interface` (pending; not installed) | [SKILL.md](../../build-review-interface/SKILL.md) |
 | `code-qa` | [SKILL.md](../../code-qa/SKILL.md) |
 | `code-style` | [SKILL.md](../../code-style/SKILL.md) |
-| `create-plan` | [SKILL.md](../../create-plan/SKILL.md) |
+| `create-plan` (pending; not installed) | [SKILL.md](../../create-plan/SKILL.md) |
 | `create-rfc` | [SKILL.md](../../create-rfc/SKILL.md) |
-| `cyclomatic-complexity` | [SKILL.md](../../cyclomatic-complexity/SKILL.md) |
+| `cyclomatic-complexity` (pending; not installed) | [SKILL.md](../../cyclomatic-complexity/SKILL.md) |
 | `deepeval` | [SKILL.md](../../deepeval/SKILL.md) |
-| `error-discovery` | [SKILL.md](../../error-discovery/SKILL.md) |
-| `eval-audit` | [SKILL.md](../../eval-audit/SKILL.md) |
-| `evals-start` | [SKILL.md](../../evals-start/SKILL.md) |
-| `evaluate-rag` | [SKILL.md](../../evaluate-rag/SKILL.md) |
+| `error-discovery` (pending; not installed) | [SKILL.md](../../error-discovery/SKILL.md) |
+| `eval-audit` (pending; not installed) | [SKILL.md](../../eval-audit/SKILL.md) |
+| `evals-start` (pending; not installed) | [SKILL.md](../../evals-start/SKILL.md) |
+| `evaluate-rag` (pending; not installed) | [SKILL.md](../../evaluate-rag/SKILL.md) |
 | `excel-automation` | [SKILL.md](../../excel-automation/SKILL.md) |
 | `explore-codebase` | [SKILL.md](../../explore-codebase/SKILL.md) |
 | `figma-use` | [SKILL.md](../../figma-use/SKILL.md) |
 | `find-skills` | [SKILL.md](../../find-skills/SKILL.md) |
 | `frontend-design` | [SKILL.md](../../frontend-design/SKILL.md) |
-| `generate-synthetic-data` | [SKILL.md](../../generate-synthetic-data/SKILL.md) |
+| `generate-synthetic-data` (pending; not installed) | [SKILL.md](../../generate-synthetic-data/SKILL.md) |
 | `interaction-catalog` | [SKILL.md](../SKILL.md) |
-| `langfuse` | [SKILL.md](../../langfuse/SKILL.md) |
-| `live-recall` | [SKILL.md](../../live-recall/SKILL.md) |
-| `otel-genai-tracing` | [SKILL.md](../../otel-genai-tracing/SKILL.md) |
-| `self-hosted-setup` | [SKILL.md](../../self-hosted-setup/SKILL.md) |
-| `shl-brand` | [SKILL.md](../../shl-brand/SKILL.md) |
-| `team-onboarding` | [SKILL.md](../../team-onboarding/SKILL.md) |
-| `total-recall` | [SKILL.md](../../total-recall/SKILL.md) |
-| `twg` | [SKILL.md](../../twg/SKILL.md) |
-| `twg-agentic-search` | [SKILL.md](../../twg-agentic-search/SKILL.md) |
-| `twg-artifacts` | [SKILL.md](../../twg-artifacts/SKILL.md) |
-| `twg-bench-lite` | [SKILL.md](../../twg-bench-lite/SKILL.md) |
-| `twg-code-review` | [SKILL.md](../../twg-code-review/SKILL.md) |
-| `twg-confluence` | [SKILL.md](../../twg-confluence/SKILL.md) |
-| `twg-context-discovery` | [SKILL.md](../../twg-context-discovery/SKILL.md) |
-| `twg-engineering-work` | [SKILL.md](../../twg-engineering-work/SKILL.md) |
-| `twg-jira` | [SKILL.md](../../twg-jira/SKILL.md) |
-| `twg-jira-resolve-merged-work` | [SKILL.md](../../twg-jira-resolve-merged-work/SKILL.md) |
-| `twg-operational-health` | [SKILL.md](../../twg-operational-health/SKILL.md) |
-| `twg-responsibility-routing` | [SKILL.md](../../twg-responsibility-routing/SKILL.md) |
-| `twg-space-creation` | [SKILL.md](../../twg-space-creation/SKILL.md) |
-| `twg-status-rollups` | [SKILL.md](../../twg-status-rollups/SKILL.md) |
+| `langfuse` (pending; not installed) | [SKILL.md](../../langfuse/SKILL.md) |
+| `live-recall` (pending; not installed) | [SKILL.md](../../live-recall/SKILL.md) |
+| `otel-genai-tracing` (pending; not installed) | [SKILL.md](../../otel-genai-tracing/SKILL.md) |
+| `self-hosted-setup` (pending; not installed) | [SKILL.md](../../self-hosted-setup/SKILL.md) |
+| `shl-brand` (pending; not installed) | [SKILL.md](../../shl-brand/SKILL.md) |
+| `team-onboarding` (pending; not installed) | [SKILL.md](../../team-onboarding/SKILL.md) |
+| `total-recall` (pending; not installed) | [SKILL.md](../../total-recall/SKILL.md) |
+| `twg` (pending; not installed) | [SKILL.md](../../twg/SKILL.md) |
+| `twg-agentic-search` (pending; not installed) | [SKILL.md](../../twg-agentic-search/SKILL.md) |
+| `twg-artifacts` (pending; not installed) | [SKILL.md](../../twg-artifacts/SKILL.md) |
+| `twg-bench-lite` (pending; not installed) | [SKILL.md](../../twg-bench-lite/SKILL.md) |
+| `twg-code-review` (pending; not installed) | [SKILL.md](../../twg-code-review/SKILL.md) |
+| `twg-confluence` (pending; not installed) | [SKILL.md](../../twg-confluence/SKILL.md) |
+| `twg-context-discovery` (pending; not installed) | [SKILL.md](../../twg-context-discovery/SKILL.md) |
+| `twg-engineering-work` (pending; not installed) | [SKILL.md](../../twg-engineering-work/SKILL.md) |
+| `twg-jira` (pending; not installed) | [SKILL.md](../../twg-jira/SKILL.md) |
+| `twg-jira-resolve-merged-work` (pending; not installed) | [SKILL.md](../../twg-jira-resolve-merged-work/SKILL.md) |
+| `twg-operational-health` (pending; not installed) | [SKILL.md](../../twg-operational-health/SKILL.md) |
+| `twg-responsibility-routing` (pending; not installed) | [SKILL.md](../../twg-responsibility-routing/SKILL.md) |
+| `twg-space-creation` (pending; not installed) | [SKILL.md](../../twg-space-creation/SKILL.md) |
+| `twg-status-rollups` (pending; not installed) | [SKILL.md](../../twg-status-rollups/SKILL.md) |
 | `typesafe-ai` | [SKILL.md](../../typesafe-ai/SKILL.md) |
-| `unslop` | [SKILL.md](../../unslop/SKILL.md) |
-| `validate-evaluator` | [SKILL.md](../../validate-evaluator/SKILL.md) |
-| `vibe` | [SKILL.md](../../vibe/SKILL.md) |
-| `vibe/bundled/skills/.system/skill-creator` | [SKILL.md](../../vibe/bundled/skills/.system/skill-creator/SKILL.md) |
+| `unslop` (pending; not installed) | [SKILL.md](../../unslop/SKILL.md) |
+| `validate-evaluator` (pending; not installed) | [SKILL.md](../../validate-evaluator/SKILL.md) |
+| `vibe` (pending; not installed) | [SKILL.md](../../vibe/SKILL.md) |
+| `vibe/bundled/skills/.system/skill-creator` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/.system/skill-creator/SKILL.md) |
 | `vibe/bundled/skills/.system/skill-installer` | [SKILL.md](../../vibe/bundled/skills/.system/skill-installer/SKILL.md) |
-| `vibe/bundled/skills/LQF_Machine_Learning_Expert_Guide` | [SKILL.md](../../vibe/bundled/skills/LQF_Machine_Learning_Expert_Guide/SKILL.md) |
+| `vibe/bundled/skills/LQF_Machine_Learning_Expert_Guide` (pending; not installed) | [SKILL.md](../../vibe/bundled/skills/LQF_Machine_Learning_Expert_Guide/SKILL.md) |
 | `vibe/bundled/skills/adaptyv` | [SKILL.md](../../vibe/bundled/skills/adaptyv/SKILL.md) |
 | `vibe/bundled/skills/aeon` | [SKILL.md](../../vibe/bundled/skills/aeon/SKILL.md) |
 | `vibe/bundled/skills/aios-analyst` | [SKILL.md](../../vibe/bundled/skills/aios-analyst/SKILL.md) |
@@ -96,9 +96,9 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `vibe/bundled/skills/clinpgx-database` | [SKILL.md](../../vibe/bundled/skills/clinpgx-database/SKILL.md) |
 | `vibe/bundled/skills/clinvar-database` | [SKILL.md](../../vibe/bundled/skills/clinvar-database/SKILL.md) |
 | `vibe/bundled/skills/cobrapy` | [SKILL.md](../../vibe/bundled/skills/cobrapy/SKILL.md) |
-| `vibe/bundled/skills/code-review` | [SKILL.md](../../vibe/bundled/skills/code-review/SKILL.md) |
+| `vibe/bundled/skills/code-review` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/code-review/SKILL.md) |
 | `vibe/bundled/skills/code-review-excellence` | [SKILL.md](../../vibe/bundled/skills/code-review-excellence/SKILL.md) |
-| `vibe/bundled/skills/code-reviewer` | [SKILL.md](../../vibe/bundled/skills/code-reviewer/SKILL.md) |
+| `vibe/bundled/skills/code-reviewer` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/code-reviewer/SKILL.md) |
 | `vibe/bundled/skills/coding-tutor` | [SKILL.md](../../vibe/bundled/skills/coding-tutor/SKILL.md) |
 | `vibe/bundled/skills/commit-with-reflection` | [SKILL.md](../../vibe/bundled/skills/commit-with-reflection/SKILL.md) |
 | `vibe/bundled/skills/comprehensive-research-agent` | [SKILL.md](../../vibe/bundled/skills/comprehensive-research-agent/SKILL.md) |
@@ -108,11 +108,11 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `vibe/bundled/skills/context-hunter` | [SKILL.md](../../vibe/bundled/skills/context-hunter/SKILL.md) |
 | `vibe/bundled/skills/correlation-analyzer` | [SKILL.md](../../vibe/bundled/skills/correlation-analyzer/SKILL.md) |
 | `vibe/bundled/skills/cosmic-database` | [SKILL.md](../../vibe/bundled/skills/cosmic-database/SKILL.md) |
-| `vibe/bundled/skills/create-plan` | [SKILL.md](../../vibe/bundled/skills/create-plan/SKILL.md) |
+| `vibe/bundled/skills/create-plan` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/create-plan/SKILL.md) |
 | `vibe/bundled/skills/creating-data-visualizations` | [SKILL.md](../../vibe/bundled/skills/creating-data-visualizations/SKILL.md) |
 | `vibe/bundled/skills/cs-foundations` | [SKILL.md](../../vibe/bundled/skills/cs-foundations/SKILL.md) |
 | `vibe/bundled/skills/dask` | [SKILL.md](../../vibe/bundled/skills/dask/SKILL.md) |
-| `vibe/bundled/skills/data-artist` | [SKILL.md](../../vibe/bundled/skills/data-artist/SKILL.md) |
+| `vibe/bundled/skills/data-artist` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/data-artist/SKILL.md) |
 | `vibe/bundled/skills/data-exploration-visualization` | [SKILL.md](../../vibe/bundled/skills/data-exploration-visualization/SKILL.md) |
 | `vibe/bundled/skills/data-normalization-tool` | [SKILL.md](../../vibe/bundled/skills/data-normalization-tool/SKILL.md) |
 | `vibe/bundled/skills/data-quality-checker` | [SKILL.md](../../vibe/bundled/skills/data-quality-checker/SKILL.md) |
@@ -121,26 +121,26 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `vibe/bundled/skills/datacommons-client` | [SKILL.md](../../vibe/bundled/skills/datacommons-client/SKILL.md) |
 | `vibe/bundled/skills/datamol` | [SKILL.md](../../vibe/bundled/skills/datamol/SKILL.md) |
 | `vibe/bundled/skills/datavis` | [SKILL.md](../../vibe/bundled/skills/datavis/SKILL.md) |
-| `vibe/bundled/skills/debugging-strategies` | [SKILL.md](../../vibe/bundled/skills/debugging-strategies/SKILL.md) |
+| `vibe/bundled/skills/debugging-strategies` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/debugging-strategies/SKILL.md) |
 | `vibe/bundled/skills/deepagent-memory-fold` | [SKILL.md](../../vibe/bundled/skills/deepagent-memory-fold/SKILL.md) |
 | `vibe/bundled/skills/deepagent-toolchain-plan` | [SKILL.md](../../vibe/bundled/skills/deepagent-toolchain-plan/SKILL.md) |
 | `vibe/bundled/skills/deepchem` | [SKILL.md](../../vibe/bundled/skills/deepchem/SKILL.md) |
 | `vibe/bundled/skills/deeptools` | [SKILL.md](../../vibe/bundled/skills/deeptools/SKILL.md) |
 | `vibe/bundled/skills/denario` | [SKILL.md](../../vibe/bundled/skills/denario/SKILL.md) |
 | `vibe/bundled/skills/designing-experiments` | [SKILL.md](../../vibe/bundled/skills/designing-experiments/SKILL.md) |
-| `vibe/bundled/skills/deslop` | [SKILL.md](../../vibe/bundled/skills/deslop/SKILL.md) |
-| `vibe/bundled/skills/detecting-data-anomalies` | [SKILL.md](../../vibe/bundled/skills/detecting-data-anomalies/SKILL.md) |
+| `vibe/bundled/skills/deslop` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/deslop/SKILL.md) |
+| `vibe/bundled/skills/detecting-data-anomalies` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/detecting-data-anomalies/SKILL.md) |
 | `vibe/bundled/skills/detecting-performance-regressions` | [SKILL.md](../../vibe/bundled/skills/detecting-performance-regressions/SKILL.md) |
 | `vibe/bundled/skills/dialectic` | [SKILL.md](../../vibe/bundled/skills/dialectic/SKILL.md) |
 | `vibe/bundled/skills/diffdock` | [SKILL.md](../../vibe/bundled/skills/diffdock/SKILL.md) |
 | `vibe/bundled/skills/digital-brain` | [SKILL.md](../../vibe/bundled/skills/digital-brain/SKILL.md) |
 | `vibe/bundled/skills/dnanexus-integration` | [SKILL.md](../../vibe/bundled/skills/dnanexus-integration/SKILL.md) |
-| `vibe/bundled/skills/doc` | [SKILL.md](../../vibe/bundled/skills/doc/SKILL.md) |
+| `vibe/bundled/skills/doc` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/doc/SKILL.md) |
 | `vibe/bundled/skills/docs-review` | [SKILL.md](../../vibe/bundled/skills/docs-review/SKILL.md) |
 | `vibe/bundled/skills/docs-write` | [SKILL.md](../../vibe/bundled/skills/docs-write/SKILL.md) |
-| `vibe/bundled/skills/document-skills` | [SKILL.md](../../vibe/bundled/skills/document-skills/SKILL.md) |
-| `vibe/bundled/skills/document-skills/docx` | [SKILL.md](../../vibe/bundled/skills/document-skills/docx/SKILL.md) |
-| `vibe/bundled/skills/document-skills/pdf` | [SKILL.md](../../vibe/bundled/skills/document-skills/pdf/SKILL.md) |
+| `vibe/bundled/skills/document-skills` (pending; not installed) | [SKILL.md](../../vibe/bundled/skills/document-skills/SKILL.md) |
+| `vibe/bundled/skills/document-skills/docx` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/document-skills/docx/SKILL.md) |
+| `vibe/bundled/skills/document-skills/pdf` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/document-skills/pdf/SKILL.md) |
 | `vibe/bundled/skills/document-skills/pptx` | [SKILL.md](../../vibe/bundled/skills/document-skills/pptx/SKILL.md) |
 | `vibe/bundled/skills/documentation-lookup` | [SKILL.md](../../vibe/bundled/skills/documentation-lookup/SKILL.md) |
 | `vibe/bundled/skills/docx` | [SKILL.md](../../vibe/bundled/skills/docx/SKILL.md) |
@@ -151,20 +151,20 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `vibe/bundled/skills/ena-database` | [SKILL.md](../../vibe/bundled/skills/ena-database/SKILL.md) |
 | `vibe/bundled/skills/engineering-features-for-machine-learning` | [SKILL.md](../../vibe/bundled/skills/engineering-features-for-machine-learning/SKILL.md) |
 | `vibe/bundled/skills/ensembl-database` | [SKILL.md](../../vibe/bundled/skills/ensembl-database/SKILL.md) |
-| `vibe/bundled/skills/error-resolver` | [SKILL.md](../../vibe/bundled/skills/error-resolver/SKILL.md) |
+| `vibe/bundled/skills/error-resolver` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/error-resolver/SKILL.md) |
 | `vibe/bundled/skills/esm` | [SKILL.md](../../vibe/bundled/skills/esm/SKILL.md) |
 | `vibe/bundled/skills/etetoolkit` | [SKILL.md](../../vibe/bundled/skills/etetoolkit/SKILL.md) |
 | `vibe/bundled/skills/evals-context` | [SKILL.md](../../vibe/bundled/skills/evals-context/SKILL.md) |
 | `vibe/bundled/skills/evaluating-code-models` | [SKILL.md](../../vibe/bundled/skills/evaluating-code-models/SKILL.md) |
 | `vibe/bundled/skills/evaluating-llms-harness` | [SKILL.md](../../vibe/bundled/skills/evaluating-llms-harness/SKILL.md) |
 | `vibe/bundled/skills/evaluating-machine-learning-models` | [SKILL.md](../../vibe/bundled/skills/evaluating-machine-learning-models/SKILL.md) |
-| `vibe/bundled/skills/excel-analysis` | [SKILL.md](../../vibe/bundled/skills/excel-analysis/SKILL.md) |
+| `vibe/bundled/skills/excel-analysis` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/excel-analysis/SKILL.md) |
 | `vibe/bundled/skills/experiment-failure-analysis` | [SKILL.md](../../vibe/bundled/skills/experiment-failure-analysis/SKILL.md) |
-| `vibe/bundled/skills/explaining-machine-learning-models` | [SKILL.md](../../vibe/bundled/skills/explaining-machine-learning-models/SKILL.md) |
+| `vibe/bundled/skills/explaining-machine-learning-models` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/explaining-machine-learning-models/SKILL.md) |
 | `vibe/bundled/skills/exploratory-data-analysis` | [SKILL.md](../../vibe/bundled/skills/exploratory-data-analysis/SKILL.md) |
 | `vibe/bundled/skills/fda-database` | [SKILL.md](../../vibe/bundled/skills/fda-database/SKILL.md) |
 | `vibe/bundled/skills/feature-importance-analyzer` | [SKILL.md](../../vibe/bundled/skills/feature-importance-analyzer/SKILL.md) |
-| `vibe/bundled/skills/figma` | [SKILL.md](../../vibe/bundled/skills/figma/SKILL.md) |
+| `vibe/bundled/skills/figma` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/figma/SKILL.md) |
 | `vibe/bundled/skills/figma-implement-design` | [SKILL.md](../../vibe/bundled/skills/figma-implement-design/SKILL.md) |
 | `vibe/bundled/skills/file-organizer` | [SKILL.md](../../vibe/bundled/skills/file-organizer/SKILL.md) |
 | `vibe/bundled/skills/flashrag-evidence` | [SKILL.md](../../vibe/bundled/skills/flashrag-evidence/SKILL.md) |
@@ -193,7 +193,7 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `vibe/bundled/skills/hmdb-database` | [SKILL.md](../../vibe/bundled/skills/hmdb-database/SKILL.md) |
 | `vibe/bundled/skills/hypogenic` | [SKILL.md](../../vibe/bundled/skills/hypogenic/SKILL.md) |
 | `vibe/bundled/skills/hypothesis-generation` | [SKILL.md](../../vibe/bundled/skills/hypothesis-generation/SKILL.md) |
-| `vibe/bundled/skills/hypothesis-testing` | [SKILL.md](../../vibe/bundled/skills/hypothesis-testing/SKILL.md) |
+| `vibe/bundled/skills/hypothesis-testing` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/hypothesis-testing/SKILL.md) |
 | `vibe/bundled/skills/imagegen` | [SKILL.md](../../vibe/bundled/skills/imagegen/SKILL.md) |
 | `vibe/bundled/skills/imaging-data-commons` | [SKILL.md](../../vibe/bundled/skills/imaging-data-commons/SKILL.md) |
 | `vibe/bundled/skills/infographics` | [SKILL.md](../../vibe/bundled/skills/infographics/SKILL.md) |
@@ -238,7 +238,7 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `vibe/bundled/skills/omero-integration` | [SKILL.md](../../vibe/bundled/skills/omero-integration/SKILL.md) |
 | `vibe/bundled/skills/open-notebook` | [SKILL.md](../../vibe/bundled/skills/open-notebook/SKILL.md) |
 | `vibe/bundled/skills/openai-docs` | [SKILL.md](../../vibe/bundled/skills/openai-docs/SKILL.md) |
-| `vibe/bundled/skills/openai-knowledge` | [SKILL.md](../../vibe/bundled/skills/openai-knowledge/SKILL.md) |
+| `vibe/bundled/skills/openai-knowledge` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/openai-knowledge/SKILL.md) |
 | `vibe/bundled/skills/openalex-database` | [SKILL.md](../../vibe/bundled/skills/openalex-database/SKILL.md) |
 | `vibe/bundled/skills/opentargets-database` | [SKILL.md](../../vibe/bundled/skills/opentargets-database/SKILL.md) |
 | `vibe/bundled/skills/opentrons-integration` | [SKILL.md](../../vibe/bundled/skills/opentrons-integration/SKILL.md) |
@@ -273,7 +273,7 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `vibe/bundled/skills/pylabrobot` | [SKILL.md](../../vibe/bundled/skills/pylabrobot/SKILL.md) |
 | `vibe/bundled/skills/pymatgen` | [SKILL.md](../../vibe/bundled/skills/pymatgen/SKILL.md) |
 | `vibe/bundled/skills/pymc` | [SKILL.md](../../vibe/bundled/skills/pymc/SKILL.md) |
-| `vibe/bundled/skills/pymc-bayesian-modeling` | [SKILL.md](../../vibe/bundled/skills/pymc-bayesian-modeling/SKILL.md) |
+| `vibe/bundled/skills/pymc-bayesian-modeling` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/pymc-bayesian-modeling/SKILL.md) |
 | `vibe/bundled/skills/pymoo` | [SKILL.md](../../vibe/bundled/skills/pymoo/SKILL.md) |
 | `vibe/bundled/skills/pyopenms` | [SKILL.md](../../vibe/bundled/skills/pyopenms/SKILL.md) |
 | `vibe/bundled/skills/pysam` | [SKILL.md](../../vibe/bundled/skills/pysam/SKILL.md) |
@@ -286,12 +286,12 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `vibe/bundled/skills/rdkit` | [SKILL.md](../../vibe/bundled/skills/rdkit/SKILL.md) |
 | `vibe/bundled/skills/reactome-database` | [SKILL.md](../../vibe/bundled/skills/reactome-database/SKILL.md) |
 | `vibe/bundled/skills/receiving-code-review` | [SKILL.md](../../vibe/bundled/skills/receiving-code-review/SKILL.md) |
-| `vibe/bundled/skills/regression-analysis-helper` | [SKILL.md](../../vibe/bundled/skills/regression-analysis-helper/SKILL.md) |
+| `vibe/bundled/skills/regression-analysis-helper` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/regression-analysis-helper/SKILL.md) |
 | `vibe/bundled/skills/report-generator` | [SKILL.md](../../vibe/bundled/skills/report-generator/SKILL.md) |
 | `vibe/bundled/skills/requesting-code-review` | [SKILL.md](../../vibe/bundled/skills/requesting-code-review/SKILL.md) |
 | `vibe/bundled/skills/research-grants` | [SKILL.md](../../vibe/bundled/skills/research-grants/SKILL.md) |
 | `vibe/bundled/skills/research-lookup` | [SKILL.md](../../vibe/bundled/skills/research-lookup/SKILL.md) |
-| `vibe/bundled/skills/reviewing-code` | [SKILL.md](../../vibe/bundled/skills/reviewing-code/SKILL.md) |
+| `vibe/bundled/skills/reviewing-code` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/reviewing-code/SKILL.md) |
 | `vibe/bundled/skills/rowan` | [SKILL.md](../../vibe/bundled/skills/rowan/SKILL.md) |
 | `vibe/bundled/skills/running-clustering-algorithms` | [SKILL.md](../../vibe/bundled/skills/running-clustering-algorithms/SKILL.md) |
 | `vibe/bundled/skills/scanpy` | [SKILL.md](../../vibe/bundled/skills/scanpy/SKILL.md) |
@@ -361,7 +361,7 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `vibe/bundled/skills/tiledbvcf` | [SKILL.md](../../vibe/bundled/skills/tiledbvcf/SKILL.md) |
 | `vibe/bundled/skills/timesfm-forecasting` | [SKILL.md](../../vibe/bundled/skills/timesfm-forecasting/SKILL.md) |
 | `vibe/bundled/skills/torch-geometric` | [SKILL.md](../../vibe/bundled/skills/torch-geometric/SKILL.md) |
-| `vibe/bundled/skills/torch_geometric` | [SKILL.md](../../vibe/bundled/skills/torch_geometric/SKILL.md) |
+| `vibe/bundled/skills/torch_geometric` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/torch_geometric/SKILL.md) |
 | `vibe/bundled/skills/torchdrug` | [SKILL.md](../../vibe/bundled/skills/torchdrug/SKILL.md) |
 | `vibe/bundled/skills/training-machine-learning-models` | [SKILL.md](../../vibe/bundled/skills/training-machine-learning-models/SKILL.md) |
 | `vibe/bundled/skills/transcribe` | [SKILL.md](../../vibe/bundled/skills/transcribe/SKILL.md) |
@@ -392,8 +392,8 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `vibe/bundled/skills/writing-docs` | [SKILL.md](../../vibe/bundled/skills/writing-docs/SKILL.md) |
 | `vibe/bundled/skills/writing-plans` | [SKILL.md](../../vibe/bundled/skills/writing-plans/SKILL.md) |
 | `vibe/bundled/skills/xan` | [SKILL.md](../../vibe/bundled/skills/xan/SKILL.md) |
-| `vibe/bundled/skills/xlsx` | [SKILL.md](../../vibe/bundled/skills/xlsx/SKILL.md) |
+| `vibe/bundled/skills/xlsx` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/xlsx/SKILL.md) |
 | `vibe/bundled/skills/yeet` | [SKILL.md](../../vibe/bundled/skills/yeet/SKILL.md) |
 | `vibe/bundled/skills/zarr-python` | [SKILL.md](../../vibe/bundled/skills/zarr-python/SKILL.md) |
 | `vibe/bundled/skills/zinc-database` | [SKILL.md](../../vibe/bundled/skills/zinc-database/SKILL.md) |
-| `write-judge-prompt` | [SKILL.md](../../write-judge-prompt/SKILL.md) |
+| `write-judge-prompt` (pending; not installed) | [SKILL.md](../../write-judge-prompt/SKILL.md) |

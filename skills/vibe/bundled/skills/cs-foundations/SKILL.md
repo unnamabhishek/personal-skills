@@ -1,9 +1,10 @@
 ---
 name: cs-foundations
 description: Master discrete mathematics, logic, formal proofs, and computational thinking. Build the mathematical foundation for all computer science.
-sasmp_version: "1.3.0"
-bonded_agent: 01-cs-foundations-expert
-bond_type: PRIMARY_BOND
+metadata:
+  legacy-sasmp_version: 1.3.0
+  legacy-bonded_agent: 01-cs-foundations-expert
+  legacy-bond_type: PRIMARY_BOND
 ---
 
 # CS Foundations Skill

@@ -1,12 +1,15 @@
 ---
 name: correlation-analyzer
-description: |
-  Screen pairwise relationships, collinearity, and simple associations in tabular data.
+description: 'Screen pairwise relationships, collinearity, and simple associations in tabular data.
+
   Use when the goal is correlation review or feature screening, not causal claims or final regression modeling.
-allowed-tools: Read, Write, Edit, Bash, Grep
-version: 1.0.0
+
+  '
+allowed-tools: Read Write Edit Bash Grep
 license: MIT
-author: Jeremy Longshore <jeremy@intentsolutions.io>
+metadata:
+  legacy-version: 1.0.0
+  legacy-author: Jeremy Longshore <jeremy@intentsolutions.io>
 ---
 
 # Correlation Analyzer

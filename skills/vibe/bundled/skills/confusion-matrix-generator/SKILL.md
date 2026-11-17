@@ -1,12 +1,15 @@
 ---
 name: confusion-matrix-generator
-description: |
-  Inspect classifier errors with confusion matrices after predictions already exist.
+description: 'Inspect classifier errors with confusion matrices after predictions already exist.
+
   Use for per-class error analysis, threshold tradeoffs, and label-confusion diagnosis; not for regression metrics or full model training ownership.
-allowed-tools: Read, Write, Edit, Bash(python:*), Bash(pip:*)
-version: 1.0.0
+
+  '
+allowed-tools: Read Write Edit Bash(python:*) Bash(pip:*)
 license: MIT
-author: Jeremy Longshore <jeremy@intentsolutions.io>
+metadata:
+  legacy-version: 1.0.0
+  legacy-author: Jeremy Longshore <jeremy@intentsolutions.io>
 ---
 
 # Confusion Matrix Generator

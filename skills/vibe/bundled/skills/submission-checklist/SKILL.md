@@ -1,7 +1,7 @@
 ---
 name: submission-checklist
-description: "Stage-based submission checklists for papers/reports: pre-submission, submission, revision/rebuttal, camera-ready. Includes templates (cover letter, rebuttal matrix) and quality gates."
-allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
+description: 'Stage-based submission checklists for papers/reports: pre-submission, submission, revision/rebuttal, camera-ready. Includes templates (cover letter, rebuttal matrix) and quality gates.'
+allowed-tools: Read Write Edit Bash Grep Glob
 ---
 
 # Submission Checklist（投稿 / 返修 / 相机就绪清单）

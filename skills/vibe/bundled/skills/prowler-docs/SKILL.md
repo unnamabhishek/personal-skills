@@ -1,15 +1,15 @@
 ---
 name: prowler-docs
-description: >
-  Prowler documentation style guide and writing standards.
-  Trigger: When writing documentation for Prowler features, tutorials, or guides.
+description: 'Prowler documentation style guide and writing standards. Trigger: When writing documentation for Prowler features, tutorials, or guides.
+
+  '
 license: Apache-2.0
 metadata:
   author: prowler-cloud
-  version: "1.0"
-  scope: [root]
-  auto_invoke: "Writing documentation"
-allowed-tools: Read, Edit, Write, Glob, Grep, Bash, WebFetch, WebSearch, Task
+  version: '1.0'
+  scope: '["root"]'
+  auto_invoke: Writing documentation
+allowed-tools: Read Edit Write Glob Grep Bash WebFetch WebSearch Task
 ---
 
 ## When to Use

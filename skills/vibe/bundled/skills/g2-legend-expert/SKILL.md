@@ -1,5 +1,5 @@
 ---
-name: G2 Legend Expert
+name: g2-legend-expert
 description: Expert skill for G2 legend development - provides comprehensive knowledge about legend rendering implementation, component architecture, layout algorithms, and interaction handling. Use when implementing, customizing, or debugging legend functionality in G2 visualizations.
 ---
 

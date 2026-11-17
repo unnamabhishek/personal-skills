@@ -1,12 +1,15 @@
 ---
 name: creating-data-visualizations
-description: |
-  Create analytical charts and plots from existing data.
+description: 'Create analytical charts and plots from existing data.
+
   Use for exploratory or reporting visuals such as bars, lines, scatters, and dashboards; not for publication-grade scientific figures or AI-generated schematics.
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash(cmd:*)
-version: 1.0.0
-author: Jeremy Longshore <jeremy@intentsolutions.io>
+
+  '
+allowed-tools: Read Write Edit Grep Glob Bash(cmd:*)
 license: MIT
+metadata:
+  legacy-version: 1.0.0
+  legacy-author: Jeremy Longshore <jeremy@intentsolutions.io>
 ---
 # Data Visualization Creator
 

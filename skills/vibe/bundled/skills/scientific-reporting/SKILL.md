@@ -1,7 +1,7 @@
 ---
 name: scientific-reporting
-description: "Write research/technical reports with strong structure + figure standards. Supports Markdown/HTML/PDF outputs (Quarto optional), executive summary, methods, results, discussion, and reproducibility appendix."
-allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
+description: Write research/technical reports with strong structure + figure standards. Supports Markdown/HTML/PDF outputs (Quarto optional), executive summary, methods, results, discussion, and reproducibility appendix.
+allowed-tools: Read Write Edit Bash Grep Glob
 ---
 
 # Scientific Reporting（科研/技术报告）

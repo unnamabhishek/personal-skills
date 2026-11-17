@@ -1,12 +1,15 @@
 ---
 name: preprocessing-data-with-automated-pipelines
-description: |
-  Design and implement repeatable preprocessing pipelines for cleaning, encoding, transforming, and validating ML input data.
+description: 'Design and implement repeatable preprocessing pipelines for cleaning, encoding, transforming, and validating ML input data.
+
   In governed ML routing this skill is a stage assistant: it helps on preprocessing-heavy steps after the main route owner is chosen, and should not take over the whole ML workflow by itself.
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash(cmd:*)
-version: 1.0.0
-author: Jeremy Longshore <jeremy@intentsolutions.io>
+
+  '
+allowed-tools: Read Write Edit Grep Glob Bash(cmd:*)
 license: MIT
+metadata:
+  legacy-version: 1.0.0
+  legacy-author: Jeremy Longshore <jeremy@intentsolutions.io>
 ---
 # Data Preprocessing Pipeline
 

@@ -74,7 +74,7 @@ class SkillSyncTests(unittest.TestCase):
         edited.write_text(edited.read_text() + "\nLearned correction.\n")
         self.assertIn("Learned correction", (self.home / ".claude/skills/sample/SKILL.md").read_text())
         self.assertEqual([], sync.check(self.repo, self.home))
-        self.assertTrue((self.home / ".claude/commands/sample.md").samefile(edited))
+        self.assertFalse((self.home / ".claude/commands/sample.md").exists())
 
     def test_existing_files_are_backed_up_and_unmanaged_files_survive(self):
         original = self.skill("sample", "Local changes", self.home / ".claude/skills")
@@ -88,7 +88,7 @@ class SkillSyncTests(unittest.TestCase):
         self.assertEqual(1, len(backups))
         self.assertEqual(saved_text, backups[0].read_text())
         self.assertTrue(unrelated.is_dir())
-        self.assertEqual("local command", next((self.home / ".personal-skills-backups").glob("*/.claude/commands/sample.md")).read_text())
+        self.assertEqual("local command", command.read_text())
         self.install()
         self.assertEqual(1, len(list((self.home / ".personal-skills-backups").iterdir())))
 

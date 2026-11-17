@@ -1,10 +1,11 @@
 ---
 name: hive-mind-advanced
 description: Advanced Hive Mind collective intelligence system for queen-led multi-agent coordination with consensus mechanisms and persistent memory
-version: 1.0.0
-category: coordination
-tags: [hive-mind, swarm, queen-worker, consensus, collective-intelligence, multi-agent, coordination]
-author: Claude Flow Team
+metadata:
+  legacy-version: 1.0.0
+  legacy-category: coordination
+  legacy-tags: '["hive-mind", "swarm", "queen-worker", "consensus", "collective-intelligence", "multi-agent", "coordination"]'
+  legacy-author: Claude Flow Team
 ---
 
 # Hive Mind Advanced Skill

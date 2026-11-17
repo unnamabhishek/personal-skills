@@ -1,22 +1,10 @@
 ---
 name: autonomous-builder
-version: "1.0.0"
-description: "Full-stack software development agent for design, implementation, testing, and deployment. Use when the user explicitly asks for end-to-end project creation, feature development, bug fixing, or code refactoring."
-user-invocable: true
-allowed-tools:
-  - Read
-  - Write
-  - Edit
-  - Bash
-  - Glob
-  - Grep
-  - WebFetch
-  - WebSearch
-  - Skill
-  - Task
-  - ToolSearch
-  - mcp__ide__executeCode
-  - mcp__ide__getDiagnostics
+description: Full-stack software development agent for design, implementation, testing, and deployment. Use when the user explicitly asks for end-to-end project creation, feature development, bug fixing, or code refactoring.
+allowed-tools: Read Write Edit Bash Glob Grep WebFetch WebSearch Skill Task ToolSearch mcp__ide__executeCode mcp__ide__getDiagnostics
+metadata:
+  legacy-version: 1.0.0
+  legacy-user-invocable: 'true'
 ---
 
 # Autonomous Builder

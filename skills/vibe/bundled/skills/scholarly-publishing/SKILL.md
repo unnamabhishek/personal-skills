@@ -1,7 +1,7 @@
 ---
 name: scholarly-publishing
-description: "End-to-end scholarly publishing workflow: manuscript → figures → LaTeX/Word → submission → revision/rebuttal → camera-ready. Includes meta-rules, checklists, repo structure, and case-based guidance."
-allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
+description: 'End-to-end scholarly publishing workflow: manuscript → figures → LaTeX/Word → submission → revision/rebuttal → camera-ready. Includes meta-rules, checklists, repo structure, and case-based guidance.'
+allowed-tools: Read Write Edit Bash Grep Glob
 ---
 
 # Scholarly Publishing (论文投稿全流程)

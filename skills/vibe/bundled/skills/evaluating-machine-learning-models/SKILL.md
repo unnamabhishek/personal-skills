@@ -1,12 +1,15 @@
 ---
 name: evaluating-machine-learning-models
-description: |
-  Evaluate trained machine learning models with the right metrics and comparison logic.
+description: 'Evaluate trained machine learning models with the right metrics and comparison logic.
+
   Use for benchmark review, threshold selection, calibration, validation, and model comparison; not for feature engineering or leakage auditing.
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash(cmd:*)
-version: 1.0.0
-author: Jeremy Longshore <jeremy@intentsolutions.io>
+
+  '
+allowed-tools: Read Write Edit Grep Glob Bash(cmd:*)
 license: MIT
+metadata:
+  legacy-version: 1.0.0
+  legacy-author: Jeremy Longshore <jeremy@intentsolutions.io>
 ---
 # Model Evaluation Suite
 

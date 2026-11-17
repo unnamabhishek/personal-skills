@@ -1,12 +1,15 @@
 ---
 name: data-normalization-tool
-description: |
-  Scale and normalize numeric features for model-ready pipelines.
+description: 'Scale and normalize numeric features for model-ready pipelines.
+
   Use for z-score, min-max, robust scaling, and train-only statistic handling; not for leakage audits or broader feature-engineering ownership.
-allowed-tools: Read, Write, Edit, Bash(python:*), Bash(pip:*)
-version: 1.0.0
+
+  '
+allowed-tools: Read Write Edit Bash(python:*) Bash(pip:*)
 license: MIT
-author: Jeremy Longshore <jeremy@intentsolutions.io>
+metadata:
+  legacy-version: 1.0.0
+  legacy-author: Jeremy Longshore <jeremy@intentsolutions.io>
 ---
 
 # Data Normalization Tool

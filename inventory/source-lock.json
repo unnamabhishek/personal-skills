@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "sources": {
+    "create-rfc:original": {
+      "baseline_commit": "831619d9a5ddbce077f3433edd88d78d62c5c042",
+      "baseline_digest": "12402b75a2845d1d48cf453650d1e0fcf93290f6f66b7390419c79f152ee216f",
+      "imported_commit": "831619d9a5ddbce077f3433edd88d78d62c5c042",
+      "policy_digest": "579d3255fbfeafeb52e5920b055c53118caf46b43c0953706320788595a7c2da"
+    }
+  }
+}

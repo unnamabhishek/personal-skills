@@ -1,12 +1,15 @@
 ---
 name: engineering-features-for-machine-learning
-description: |
-  Create, encode, transform, and select features before model fitting.
+description: 'Create, encode, transform, and select features before model fitting.
+
   Use when the user needs feature engineering decisions or implementation, not final training ownership or leakage auditing.
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash(cmd:*)
-version: 1.0.0
-author: Jeremy Longshore <jeremy@intentsolutions.io>
+
+  '
+allowed-tools: Read Write Edit Grep Glob Bash(cmd:*)
 license: MIT
+metadata:
+  legacy-version: 1.0.0
+  legacy-author: Jeremy Longshore <jeremy@intentsolutions.io>
 ---
 # Feature Engineering Toolkit
 

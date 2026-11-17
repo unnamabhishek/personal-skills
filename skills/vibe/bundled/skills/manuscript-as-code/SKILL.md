@@ -1,7 +1,7 @@
 ---
 name: manuscript-as-code
-description: "Treat manuscripts as software: version control, reproducible builds, figure pipelines, CI, and structured repo layout. Helps teams avoid 'final_v7' chaos and ensures submission-ready artifacts."
-allowed-tools: [Read, Write, Edit, Bash, Grep, Glob]
+description: 'Treat manuscripts as software: version control, reproducible builds, figure pipelines, CI, and structured repo layout. Helps teams avoid ''final_v7'' chaos and ensures submission-ready artifacts.'
+allowed-tools: Read Write Edit Bash Grep Glob
 ---
 
 # Manuscript as Code（论文工程化）

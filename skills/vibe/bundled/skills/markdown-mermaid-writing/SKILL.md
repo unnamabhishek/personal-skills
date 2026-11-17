@@ -1,26 +1,15 @@
 ---
 name: markdown-mermaid-writing
-description: >
-  Comprehensive markdown and Mermaid diagram writing skill that establishes text-based
-  diagrams as the DEFAULT documentation standard. Use this skill when creating ANY
-  scientific document, report, analysis, or visualization — it ensures all outputs are
-  in version-controlled, token-efficient markdown with embedded Mermaid diagrams as the
-  source of truth, with clear pathways to downstream Python or AI-generated images.
-  Includes full style guides (markdown + mermaid), 24 diagram type references, and
-  9 document templates ready to use.
+description: 'Comprehensive markdown and Mermaid diagram writing skill that establishes text-based diagrams as the DEFAULT documentation standard. Use this skill when creating ANY scientific document, report, analysis, or visualization — it ensures all outputs are in version-controlled, token-efficient markdown with embedded Mermaid diagrams as the source of truth, with clear pathways to downstream Python or AI-generated images. Includes full style guides (markdown + mermaid), 24 diagram type references, and 9 document templates ready to use.
+
+  '
 allowed-tools: Read Write Edit Bash
 license: Apache-2.0
 metadata:
   skill-author: Clayton Young / Superior Byte Works, LLC (@borealBytes)
   skill-source: https://github.com/SuperiorByteWorks-LLC/agent-project
-  skill-version: "1.0.0"
-  skill-contributors:
-    - name: Clayton Young
-      org: Superior Byte Works, LLC / @borealBytes
-      role: Author and originator
-    - name: K-Dense Team
-      org: K-Dense Inc.
-      role: Integration target and community feedback
+  skill-version: 1.0.0
+  skill-contributors: '[{"name": "Clayton Young", "org": "Superior Byte Works, LLC / @borealBytes", "role": "Author and originator"}, {"name": "K-Dense Team", "org": "K-Dense Inc.", "role": "Integration target and community feedback"}]'
 ---
 
 # Markdown and Mermaid Writing

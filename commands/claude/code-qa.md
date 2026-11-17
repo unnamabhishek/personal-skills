@@ -1,1 +1,0 @@
-../../skills/code-qa/SKILL.md

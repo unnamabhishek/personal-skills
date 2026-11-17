@@ -1,1 +1,0 @@
-../../skills/code-style/SKILL.md

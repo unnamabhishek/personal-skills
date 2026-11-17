@@ -14,3 +14,7 @@ coverage.xml
 .community-*/
 .import-*/
 .*.capture-backup/
+
+# Skill manager review workspaces and caches
+.skillsctl/
+.skill-stage-*/

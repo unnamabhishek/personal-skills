@@ -1,12 +1,15 @@
 ---
 name: running-clustering-algorithms
-description: |
-  Segment data with clustering algorithms such as K-means, DBSCAN, or hierarchical clustering.
+description: 'Segment data with clustering algorithms such as K-means, DBSCAN, or hierarchical clustering.
+
   Use for unsupervised grouping and cluster diagnostics, not supervised classification or publication-figure ownership.
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash(cmd:*)
-version: 1.0.0
-author: Jeremy Longshore <jeremy@intentsolutions.io>
+
+  '
+allowed-tools: Read Write Edit Grep Glob Bash(cmd:*)
 license: MIT
+metadata:
+  legacy-version: 1.0.0
+  legacy-author: Jeremy Longshore <jeremy@intentsolutions.io>
 ---
 # Clustering Algorithm Runner
 

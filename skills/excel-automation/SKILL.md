@@ -1,53 +1,17 @@
 ---
-# ═══════════════════════════════════════════════════════════════════════════════
-# CLAUDE OFFICE SKILL - Enhanced Metadata v2.0
-# ═══════════════════════════════════════════════════════════════════════════════
-
-# Basic Information
 name: excel-automation
-description: ">"
-version: "1.0"
-author: claude-office-skills
+description: '>'
 license: MIT
-
-# Categorization
-category: spreadsheet
-tags:
-  - excel
-  - automation
-  - macro
-  - workflow
-department: All
-
-# AI Model Compatibility
-models:
-  recommended:
-    - claude-sonnet-4
-    - claude-opus-4
-  compatible:
-    - claude-3-5-sonnet
-    - gpt-4
-    - gpt-4o
-
-# MCP Tools Integration
-mcp:
-  server: office-mcp
-  tools:
-    - read_xlsx
-    - create_xlsx
-    - apply_formula
-    - pivot_table
-
-# Skill Capabilities
-capabilities:
-  - automation
-  - data_processing
-  - reporting
-
-# Language Support
-languages:
-  - en
-  - zh
+metadata:
+  legacy-version: '1.0'
+  legacy-author: claude-office-skills
+  legacy-category: spreadsheet
+  legacy-tags: '["excel", "automation", "macro", "workflow"]'
+  legacy-department: All
+  legacy-models: '{"recommended": ["claude-sonnet-4", "claude-opus-4"], "compatible": ["claude-3-5-sonnet", "gpt-4", "gpt-4o"]}'
+  legacy-mcp: '{"server": "office-mcp", "tools": ["read_xlsx", "create_xlsx", "apply_formula", "pivot_table"]}'
+  legacy-capabilities: '["automation", "data_processing", "reporting"]'
+  legacy-languages: '["en", "zh"]'
 ---
 
 # Excel Automation Skill

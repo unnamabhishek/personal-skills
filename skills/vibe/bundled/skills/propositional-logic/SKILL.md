@@ -1,7 +1,7 @@
 ---
 name: propositional-logic
-description: "Problem-solving strategies for propositional logic in mathematical logic"
-allowed-tools: [Bash, Read]
+description: Problem-solving strategies for propositional logic in mathematical logic
+allowed-tools: Bash Read
 ---
 
 # Propositional Logic

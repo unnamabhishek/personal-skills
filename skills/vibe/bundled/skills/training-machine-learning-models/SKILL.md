@@ -1,12 +1,15 @@
 ---
 name: training-machine-learning-models
-description: |
-  Train and tune machine learning models from prepared data to usable artifacts.
+description: 'Train and tune machine learning models from prepared data to usable artifacts.
+
   Use when the task owner is the training run itself, not post-hoc evaluation, leak checking, or report writing.
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash(cmd:*)
-version: 1.0.0
-author: Jeremy Longshore <jeremy@intentsolutions.io>
+
+  '
+allowed-tools: Read Write Edit Grep Glob Bash(cmd:*)
 license: MIT
+metadata:
+  legacy-version: 1.0.0
+  legacy-author: Jeremy Longshore <jeremy@intentsolutions.io>
 ---
 # Ml Model Trainer
 

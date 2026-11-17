@@ -10,8 +10,9 @@ and invocation syntax can differ; the workflow content is shared.
 
 1. Read [the interaction index](references/catalog.md). The logical ID is the
    skill's directory path relative to the repository's `skills/` directory.
-2. Match the requested ID or task to an entry. Prefer the exact ID when names
-   overlap. Ask for clarification if two entries remain equally plausible.
+2. Match the requested ID or task to an active entry. Entries marked pending or
+   retired are migration records, not alternate public workflows. Consult
+   `inventory/skill-policy.json` for their canonical replacement and source.
 3. Follow its `SKILL.md` link and read the instructions before acting. Resolve
    the index's relative links from the real, symlink-resolved index directory.
 4. Resolve that skill's supporting files relative to its own canonical directory.

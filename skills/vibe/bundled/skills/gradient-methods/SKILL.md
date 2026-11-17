@@ -1,7 +1,7 @@
 ---
 name: gradient-methods
-description: "Problem-solving strategies for gradient methods in optimization"
-allowed-tools: [Bash, Read]
+description: Problem-solving strategies for gradient methods in optimization
+allowed-tools: Bash Read
 ---
 
 # Gradient Methods

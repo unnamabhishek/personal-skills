@@ -1,12 +1,15 @@
 ---
 name: performing-regression-analysis
-description: |
-  Build and diagnose regression models when the main question is regression itself.
+description: 'Build and diagnose regression models when the main question is regression itself.
+
   Use for model specification, coefficient interpretation, residual checks, and fit diagnostics; not for causal identification, generic feature screening, or report packaging.
-allowed-tools: Read, Write, Edit, Grep, Glob, Bash(cmd:*)
-version: 1.0.0
-author: Jeremy Longshore <jeremy@intentsolutions.io>
+
+  '
+allowed-tools: Read Write Edit Grep Glob Bash(cmd:*)
 license: MIT
+metadata:
+  legacy-version: 1.0.0
+  legacy-author: Jeremy Longshore <jeremy@intentsolutions.io>
 ---
 # Regression Analysis Tool
 
