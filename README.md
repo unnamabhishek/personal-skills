@@ -18,16 +18,42 @@ python3 -m pip install -r requirements.txt
 ./skillsctl --help
 ```
 
-| Task | Command |
+Every `skillsctl` command is listed below. Run `./skillsctl <command> --help`
+for its flags. The examples in later sections explain the complete workflows.
+
+| Command | Purpose |
 |---|---|
-| Install the latest reviewed shared branch | `./skillsctl install-from-repo` |
-| Preview installation and retirement of managed links | `./skillsctl install-from-repo --dry-run` |
-| Flag missing, changed, or wrongly linked installed skills against the remote branch | `./skillsctl check-installed` |
-| Publish staged, validated changes to a contributor branch | `./skillsctl publish-to-repo --branch skills/my-change --message "Improve skills"` |
-| Refresh community content or prepare a maintained-fork review | `./skillsctl pull-upstream --skill create-rfc` |
-| Preview legacy-command and duplicate cleanup | `./skillsctl cleanup` |
-| Apply safe cleanup with backups | `./skillsctl cleanup --apply` |
-| Audit provenance, format, duplicate owners, and eval coverage | `./skillsctl audit-catalog` |
+| `./skillsctl install-from-repo` | Install the latest shared branch snapshot; `--dry-run` previews changes and `--use-checkout` installs development links |
+| `./skillsctl check-installed` | Fetch the shared branch and flag missing, changed, or wrongly linked installed skills; `--offline` cannot certify freshness |
+| `./skillsctl check-local` | Check links and content against the recorded local installation without fetching the remote |
+| `./skillsctl publish-to-repo --branch skills/my-change --message "Improve skills"` | Validate staged changes, commit, and push to a contributor branch; `--dry-run` validates without committing or pushing |
+| `./skillsctl pull-upstream` | Update all eligible community skills and report blocked entries; use `--skill <logical-id>` to select a skill |
+| `./skillsctl update-community` | Alias for `pull-upstream`, with the same options and source rules |
+| `./skillsctl cleanup` | Preview obsolete links and legacy commands; `--apply` performs eligible cleanup and `--restore <run-id>` restores a recorded cleanup |
+| `./skillsctl audit-catalog` | Audit provenance, format, duplicate owners, migration status, and eval coverage |
+| `./skillsctl verify-sources --base-ref origin/main` | Verify registered source checkpoints and community-maintained payloads; optionally compare checkpoints with a Git revision |
+| `./skillsctl set-maintenance --skill <logical-id> --maintenance <mode>` | Switch between `self-maintained` and `community-maintained` while preserving community origin and upstream tracking |
+| `./skillsctl register --skill <logical-id> --origin <origin> --maintenance <mode> --maintainer <owner> --capability <unique-job>` | Register an existing canonical package with explicit source ownership; see the registration examples below |
+
+Global options go before the command: `--repo <checkout>` selects the repository,
+`--home <directory>` selects the installation home, and `--json` requests structured
+output. `--json` also works after a command. `--help` works globally and for every
+command. For example:
+
+```bash
+./skillsctl --repo /path/to/personal-skills check-installed --json
+./skillsctl install-from-repo --harnesses codex claude --dry-run
+```
+
+| Command-specific options | Applies to |
+|---|---|
+| `--harnesses codex claude pi` | `install-from-repo`, `check-installed`, `check-local`, `cleanup`; choose only the harnesses you need |
+| `--dry-run` | `install-from-repo`, `publish-to-repo`, `pull-upstream`, `update-community`, `cleanup` |
+| `--skill <logical-id>` (repeatable), `--upstream <source-id>`, `--baseline-ref <original-commit>` | `pull-upstream` and `update-community`; baseline initialization requires an explicit skill |
+| `--apply-review <review-id> --decisions <file.json>` | `pull-upstream` and `update-community`; apply a reviewed update instead of fetching another one |
+| `--project <directory>`, `--migrate-command <file.md> --skill <name>` | `cleanup`; project cleanup or preparation of a native skill candidate |
+| `--source-url <https-git-url> --source-path <path>`, `--ref <ref>`, `--pending` | `register`; community source details and optional pending status |
+| `--direct` | `publish-to-repo`; requires `publish_mode: direct-allowed` in the distribution policy and is disabled by this repository's default topic-branch policy |
 
 Use `--json` for machine-readable output. `check-installed` exits **0** when
 installed content and links match, **1** for differences, and **2** when remote
@@ -238,18 +264,41 @@ baseline. Octocode's redundant source package and import record were removed;
 `create-rfc` is the only public RFC workflow. The cleanup alias remains so older
 machines can retire their installed Octocode links without carrying its payload.
 
-This migration must be published and merged before ordinary remote installation
-can use it. `check-installed` can diagnose the older branch format during that
-transition. Existing global links are not switched merely by changing the
-catalog in this checkout. Preview installation to see excluded legacy links that
-will be retired; backups preserve replaced paths.
+To adopt the catalog from `main` on another machine, clone or update this
+repository, install `requirements.txt`, and run `./skillsctl install-from-repo`.
+`check-installed` can also diagnose the older branch format during migration.
+Existing global links are not switched merely by changing the catalog in a
+checkout. Preview installation to see which excluded legacy links will be retired.
+Cleanup recovery data stays machine-local; do not add backup or archive copies of
+retired skills to this repository.
 
-| Make alias | Behavior |
+## Make commands and compatibility
+
+`make` with no target runs `make catalog`. All targets are listed here, including
+retired commands so an old workflow fails with an explanation rather than being
+mistaken for a supported import path.
+
+| Make command | Behavior |
 |---|---|
 | `make catalog` | Regenerate the manifest, index, and repo discovery links |
-| `make verify` | Validate repository state and run tooling tests |
-| `make install` | Explicit development install from the checkout |
-| `make sync` | Install the shared remote branch snapshot |
-| `make check` | Check local recorded installation; no remote freshness claim |
+| `make validate` | Validate repository structure, inventories, source policy, and generated catalog |
+| `make test` | Run the synchronization tooling's unit and integration tests |
+| `make verify` | Run `make validate` and `make test` |
+| `make install` | Explicit development install from the checkout (`install-from-repo --use-checkout`) |
+| `make sync` | Install the shared remote branch snapshot (`install-from-repo`) |
+| `make check` | Check the recorded local installation (`check-local`); no remote freshness claim |
+| `make install-community` | Compatibility alias for `make install`; installs the same unified catalog |
+| `make check-community` | Compatibility alias for `check-local`; checks the same unified catalog |
 | `make update-community` | Tag-aware upstream pulls; historical baselines required |
-| `make audit` / `make cleanup` | Catalog audit / cleanup preview |
+| `make new-skills` | List installed packages not yet present in the repository; does not import them |
+| `make audit` | Audit the catalog (`audit-catalog`) |
+| `make cleanup` | Preview cleanup; use `./skillsctl cleanup --apply` to apply it |
+| `make sync-new-skills` | Disabled for source-policy repositories; selectively copy a reviewed package and use `skillsctl register` |
+| `make capture` | Retired; refuses to bulk-copy global folders over canonical repository files |
+
+The legacy `python3 scripts/skill_sync.py` entry point remains for compatibility.
+Its `install`, `install-community`, `check`, `check-community`, and
+`update-community` actions redirect to the corresponding `skillsctl` workflows.
+Use `python3 scripts/skill_sync.py --help` for discovery options such as
+`new-skills --source-dir <directory>`. New automation should use `skillsctl` and
+its JSON output.
