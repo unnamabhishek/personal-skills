@@ -264,6 +264,13 @@ baseline. Octocode's redundant source package and import record were removed;
 `create-rfc` is the only public RFC workflow. The cleanup alias remains so older
 machines can retire their installed Octocode links without carrying its payload.
 
+The [Addy Osmani Agent Skills](https://github.com/addyosmani/agent-skills)
+catalog is distributed under its [MIT license](inventory/licenses/addyosmani-agent-skills.txt).
+Skills that use upstream shared checklists bundle them under their own
+`references/` directories and use the self-maintained review workflow. When
+reviewing those skills, check upstream's top-level `references/` for updates
+to the bundled checklists.
+
 To adopt the catalog from `main` on another machine, clone or update this
 repository, install `requirements.txt`, and run `./skillsctl install-from-repo`.
 `check-installed` can also diagnose the older branch format during migration.

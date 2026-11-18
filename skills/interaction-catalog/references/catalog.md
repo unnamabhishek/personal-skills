@@ -6,14 +6,25 @@ Bundled entries can be opened directly even when a harness does not list them.
 
 | Logical ID | Instructions |
 |---|---|
+| `api-and-interface-design` | [SKILL.md](../../api-and-interface-design/SKILL.md) |
 | `autobrowse` | [SKILL.md](../../autobrowse/SKILL.md) |
+| `browser-testing-with-devtools` | [SKILL.md](../../browser-testing-with-devtools/SKILL.md) |
 | `build-review-interface` (pending; not installed) | [SKILL.md](../../build-review-interface/SKILL.md) |
+| `ci-cd-and-automation` | [SKILL.md](../../ci-cd-and-automation/SKILL.md) |
 | `code-qa` | [SKILL.md](../../code-qa/SKILL.md) |
+| `code-review-and-quality` | [SKILL.md](../../code-review-and-quality/SKILL.md) |
+| `code-simplification` | [SKILL.md](../../code-simplification/SKILL.md) |
 | `code-style` | [SKILL.md](../../code-style/SKILL.md) |
+| `constraint-driven-development` | [SKILL.md](../../constraint-driven-development/SKILL.md) |
+| `context-engineering` | [SKILL.md](../../context-engineering/SKILL.md) |
 | `create-plan` (pending; not installed) | [SKILL.md](../../create-plan/SKILL.md) |
 | `create-rfc` | [SKILL.md](../../create-rfc/SKILL.md) |
 | `cyclomatic-complexity` (pending; not installed) | [SKILL.md](../../cyclomatic-complexity/SKILL.md) |
+| `debugging-and-error-recovery` | [SKILL.md](../../debugging-and-error-recovery/SKILL.md) |
 | `deepeval` | [SKILL.md](../../deepeval/SKILL.md) |
+| `deprecation-and-migration` | [SKILL.md](../../deprecation-and-migration/SKILL.md) |
+| `documentation-and-adrs` | [SKILL.md](../../documentation-and-adrs/SKILL.md) |
+| `doubt-driven-development` | [SKILL.md](../../doubt-driven-development/SKILL.md) |
 | `error-discovery` (pending; not installed) | [SKILL.md](../../error-discovery/SKILL.md) |
 | `eval-audit` (pending; not installed) | [SKILL.md](../../eval-audit/SKILL.md) |
 | `evals-start` (pending; not installed) | [SKILL.md](../../evals-start/SKILL.md) |
@@ -23,14 +34,27 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `figma-use` | [SKILL.md](../../figma-use/SKILL.md) |
 | `find-skills` | [SKILL.md](../../find-skills/SKILL.md) |
 | `frontend-design` | [SKILL.md](../../frontend-design/SKILL.md) |
+| `frontend-ui-engineering` | [SKILL.md](../../frontend-ui-engineering/SKILL.md) |
 | `generate-synthetic-data` (pending; not installed) | [SKILL.md](../../generate-synthetic-data/SKILL.md) |
+| `git-workflow-and-versioning` | [SKILL.md](../../git-workflow-and-versioning/SKILL.md) |
+| `idea-refine` | [SKILL.md](../../idea-refine/SKILL.md) |
+| `incremental-implementation` | [SKILL.md](../../incremental-implementation/SKILL.md) |
 | `interaction-catalog` | [SKILL.md](../SKILL.md) |
+| `interview-me` | [SKILL.md](../../interview-me/SKILL.md) |
 | `langfuse` (pending; not installed) | [SKILL.md](../../langfuse/SKILL.md) |
 | `live-recall` (pending; not installed) | [SKILL.md](../../live-recall/SKILL.md) |
+| `observability-and-instrumentation` | [SKILL.md](../../observability-and-instrumentation/SKILL.md) |
 | `otel-genai-tracing` (pending; not installed) | [SKILL.md](../../otel-genai-tracing/SKILL.md) |
+| `performance-optimization` | [SKILL.md](../../performance-optimization/SKILL.md) |
+| `planning-and-task-breakdown` | [SKILL.md](../../planning-and-task-breakdown/SKILL.md) |
+| `security-and-hardening` | [SKILL.md](../../security-and-hardening/SKILL.md) |
 | `self-hosted-setup` (pending; not installed) | [SKILL.md](../../self-hosted-setup/SKILL.md) |
+| `shipping-and-launch` | [SKILL.md](../../shipping-and-launch/SKILL.md) |
 | `shl-brand` (pending; not installed) | [SKILL.md](../../shl-brand/SKILL.md) |
+| `source-driven-development` | [SKILL.md](../../source-driven-development/SKILL.md) |
+| `spec-driven-development` | [SKILL.md](../../spec-driven-development/SKILL.md) |
 | `team-onboarding` (pending; not installed) | [SKILL.md](../../team-onboarding/SKILL.md) |
+| `test-driven-development` | [SKILL.md](../../test-driven-development/SKILL.md) |
 | `total-recall` (pending; not installed) | [SKILL.md](../../total-recall/SKILL.md) |
 | `twg` (pending; not installed) | [SKILL.md](../../twg/SKILL.md) |
 | `twg-agentic-search` (pending; not installed) | [SKILL.md](../../twg-agentic-search/SKILL.md) |
@@ -48,6 +72,7 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `twg-status-rollups` (pending; not installed) | [SKILL.md](../../twg-status-rollups/SKILL.md) |
 | `typesafe-ai` | [SKILL.md](../../typesafe-ai/SKILL.md) |
 | `unslop` (pending; not installed) | [SKILL.md](../../unslop/SKILL.md) |
+| `using-agent-skills` | [SKILL.md](../../using-agent-skills/SKILL.md) |
 | `validate-evaluator` (pending; not installed) | [SKILL.md](../../validate-evaluator/SKILL.md) |
 | `vibe` (pending; not installed) | [SKILL.md](../../vibe/SKILL.md) |
 | `vibe/bundled/skills/.system/skill-creator` (retired; not installed) | [SKILL.md](../../vibe/bundled/skills/.system/skill-creator/SKILL.md) |
