@@ -19,7 +19,7 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `context-engineering` | [SKILL.md](../../context-engineering/SKILL.md) |
 | `create-plan` (pending; not installed) | [SKILL.md](../../create-plan/SKILL.md) |
 | `create-rfc` | [SKILL.md](../../create-rfc/SKILL.md) |
-| `cyclomatic-complexity` (pending; not installed) | [SKILL.md](../../cyclomatic-complexity/SKILL.md) |
+| `cyclomatic-complexity` | [SKILL.md](../../cyclomatic-complexity/SKILL.md) |
 | `debugging-and-error-recovery` | [SKILL.md](../../debugging-and-error-recovery/SKILL.md) |
 | `deepeval` | [SKILL.md](../../deepeval/SKILL.md) |
 | `deprecation-and-migration` | [SKILL.md](../../deprecation-and-migration/SKILL.md) |

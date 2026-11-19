@@ -17,6 +17,7 @@
     "constraint-driven-development",
     "context-engineering",
     "create-rfc",
+    "cyclomatic-complexity",
     "debugging-and-error-recovery",
     "deepeval",
     "deprecation-and-migration",
@@ -369,7 +370,6 @@
   "pending": [
     "build-review-interface",
     "create-plan",
-    "cyclomatic-complexity",
     "error-discovery",
     "eval-audit",
     "evals-start",

@@ -255,13 +255,17 @@
       "path": "skills/cyclomatic-complexity",
       "capability": "cyclomatic-complexity",
       "role": "workflow",
-      "origin": "unresolved",
+      "origin": "self-origin",
       "maintenance": "self-maintained",
       "maintainer": "repository-maintainers",
-      "status": "pending",
+      "status": "active",
       "migration_notes": [
-        "Historical source needs verification; no origin is inferred from local installation."
-      ]
+        "Repository-owned workflow; origin reconciled as self-origin."
+      ],
+      "source": {
+        "repository": ".",
+        "skill_path": "skills/cyclomatic-complexity"
+      }
     },
     {
       "id": "debugging-and-error-recovery",
