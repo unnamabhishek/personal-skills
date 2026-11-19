@@ -46,6 +46,7 @@ Bundled entries can be opened directly even when a harness does not list them.
 | `observability-and-instrumentation` | [SKILL.md](../../observability-and-instrumentation/SKILL.md) |
 | `otel-genai-tracing` (pending; not installed) | [SKILL.md](../../otel-genai-tracing/SKILL.md) |
 | `performance-optimization` | [SKILL.md](../../performance-optimization/SKILL.md) |
+| `plain-writing` | [SKILL.md](../../plain-writing/SKILL.md) |
 | `planning-and-task-breakdown` | [SKILL.md](../../planning-and-task-breakdown/SKILL.md) |
 | `security-and-hardening` | [SKILL.md](../../security-and-hardening/SKILL.md) |
 | `self-hosted-setup` (pending; not installed) | [SKILL.md](../../self-hosted-setup/SKILL.md) |

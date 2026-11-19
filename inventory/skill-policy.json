@@ -745,6 +745,25 @@
       "normalization": "agent-skills-v1"
     },
     {
+      "id": "plain-writing",
+      "path": "skills/plain-writing",
+      "status": "active",
+      "role": "workflow",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "capability": "plain-writing",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/docwriter-org/plain-writing-skill",
+          "skill_path": "skills/plain-writing",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "maintainer": "docwriter-org"
+    },
+    {
       "id": "planning-and-task-breakdown",
       "path": "skills/planning-and-task-breakdown",
       "origin": "community-origin",

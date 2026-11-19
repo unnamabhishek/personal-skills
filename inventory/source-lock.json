@@ -156,6 +156,12 @@
       "baseline_digest": "87d85c626d2d2605482ad740a0240e6ba4455f4e5c1a8f09c18ebb2a0392f7f7",
       "policy_digest": "24abf53ef3cbf79c3fa34af63f03e6293024a502a7aa6c93841bb749c9c3c792",
       "imported_commit": null
+    },
+    "plain-writing:original": {
+      "baseline_commit": "f0d3630983ac7a82aa580f1c1509d72df739ee12",
+      "baseline_digest": "ef4d105d85bb8de93b5f3bf6fa24de14c6380c6a890d5cc4027b15bc66a25fdf",
+      "policy_digest": "e646ac30539a1872c3aad2eac28d2602b2248555ef7237d68cd7343ffa24b18d",
+      "imported_commit": "f0d3630983ac7a82aa580f1c1509d72df739ee12"
     }
   }
 }
