@@ -1,36 +1,14 @@
-"""Pinned installations and remote-aware status without modifying contributor branches."""
+"""Pinned installations from the committed authoring checkout."""
 from __future__ import annotations
 
-from datetime import datetime, timezone
-import os
+import io
+import tarfile
 from pathlib import Path
 import tempfile
 
 from scripts import skill_sync as legacy
 from . import catalog
-from .common import Problem, digest, git, read_json, snapshot, write_json, relative
-
-
-def config(repo):
-    value = read_json(Path(repo) / 'inventory/distribution.json',
-                      {'version': 1, 'remote': 'origin', 'branch': 'main', 'publish_mode': 'topic-branch'})
-    if value.get('version') != 1:
-        raise Problem('Unsupported distribution policy version')
-    for key in ('remote', 'branch'):
-        if not isinstance(value.get(key), str) or value[key].startswith('-') or not value[key] or any(c.isspace() for c in value[key]):
-            raise Problem(f'Invalid distribution {key}')
-    if git(repo, 'check-ref-format', 'refs/heads/' + value['branch'], check=False).returncode:
-        raise Problem('Invalid distribution branch')
-    return value
-
-
-def distribution_commit(repo, offline=False):
-    settings = config(repo)
-    remote, branch = settings['remote'], settings['branch']
-    ref = f'refs/remotes/{remote}/{branch}'
-    if not offline:
-        git(repo, 'fetch', '--no-tags', remote, f'refs/heads/{branch}:{ref}')
-    return git(repo, 'rev-parse', ref + '^{commit}').strip()
+from .common import Problem, git, revision, write_json
 
 
 def journal(home):
@@ -59,28 +37,48 @@ def safe_target(home, relative):
     return target
 
 
-def activate(repo, source, home, selected, commit, mode, dry_run=False):
+def link_revisions(state):
+    """Read per-link provenance, falling back to the original harness profiles."""
+    records = {rel: record for rel, record in state.get('link_revisions', {}).items() if rel in state['links']}
+    for harness, profile in state.get('profiles', {}).items():
+        for rel, origin in state['links'].items():
+            if (any(rel.startswith(root + '/') for root in legacy.HARNESS_ROOTS.get(harness, ()))
+                    and Path(origin).is_relative_to(Path(profile['root']))):
+                records.setdefault(rel, profile)
+    return records
+
+
+def verify_release(path, commit):
+    if (not path.is_dir() or revision(path) != commit
+            or git(path, '--no-optional-locks', 'status', '--porcelain', '--untracked-files=all').strip()):
+        raise Problem(f'Installed release was modified or removed; reconcile before installing: {path}')
+
+
+def activate(source, home, selected, commit, dry_run=False, *, skills=None, release=None):
     catalog.require_valid(source)
     if not catalog.entries(source):
         raise Problem('No skill policy in this revision; publish the catalog migration first')
-    wanted = desired(source, selected)
+    release = release or source
     previous = journal(home)
-    for h in selected:
-        profile = previous.get('profiles', {}).get(h, {})
-        if profile.get('mode') == 'distribution':
-            installed = Path(profile['root'])
-            if not installed.is_dir() or git(installed, 'rev-parse', 'HEAD').strip() != profile['commit'] or git(installed, 'status', '--porcelain', '--untracked-files=all').strip():
-                raise Problem(f'Installed release was modified or removed; reconcile before installing: {installed}')
     old_links = previous['links']
-    shared = {r for h in selected for r in legacy.HARNESS_ROOTS[h]}
-    for h in previous.get('harnesses', []):
-        if h in selected:
-            continue
-        overlap = shared.intersection(legacy.HARNESS_ROOTS[h])
-        if any(rel.startswith(r + '/') and str(wanted.get(rel, '')) != origin
-               for r in overlap for rel, origin in old_links.items()):
-            raise Problem(f'{h} shares a skill directory with the selected harness; include it in --harnesses for this update')
-    in_scope = lambda rel: any(rel.startswith(r + '/') for h in selected for r in legacy.HARNESS_ROOTS[h])
+    records = link_revisions(previous)
+    roots = {r for h in selected for r in legacy.HARNESS_ROOTS[h]}
+
+    def in_scope(rel):
+        return (any(rel.startswith(root + '/') for root in roots)
+                and (skills is None or Path(rel).name in skills))
+
+    wanted = {rel: release / path.relative_to(source) for rel, path in desired(source, selected).items()
+              if in_scope(rel)}
+    installed = {(item['root'], item['commit']) for rel, item in records.items()
+                 if in_scope(rel) and item.get('mode') == 'distribution'}
+    for root, installed_commit in sorted(installed):
+        verify_release(Path(root), installed_commit)
+    for harness in set(previous.get('harnesses', [])) - set(selected):
+        overlap = roots.intersection(legacy.HARNESS_ROOTS[harness])
+        if any(in_scope(rel) and str(wanted.get(rel, '')) != origin
+               for root in overlap for rel, origin in old_links.items() if rel.startswith(root + '/')):
+            raise Problem(f'{harness} shares a skill directory with the selected harness; include it in this update')
     retired = {rel: origin for rel, origin in old_links.items() if in_scope(rel) and rel not in wanted}
     for rel, origin in retired.items():
         target = safe_target(home, rel)
@@ -95,16 +93,18 @@ def activate(repo, source, home, selected, commit, mode, dry_run=False):
         target = safe_target(home, rel)
         if target.exists() or target.is_symlink():
             actions.append({'action': 'retire', 'path': str(target)})
+    report = {'mode': 'distribution', 'commit': commit, 'actions': actions,
+              'harnesses': selected, 'packages': len(wanted), 'dry_run': dry_run}
     if dry_run:
-        return {'mode': mode, 'commit': commit, 'actions': actions, 'dry_run': True}
-    state = {**previous, 'version': 2, 'repository': str(repo),
+        return report
+    record = {'root': str(release), 'commit': commit, 'mode': 'distribution'}
+    state = {**previous, 'version': 2,
              'harnesses': [h for h in legacy.HARNESSES if h in selected or h in previous.get('harnesses', [])],
              'links': {**{k: v for k, v in old_links.items() if not in_scope(k)},
                        **{k: str(v) for k, v in wanted.items()}},
-             'profiles': dict(previous.get('profiles', {}))}
-    for h in selected:
-        state['profiles'][h] = {'root': str(source), 'commit': commit, 'mode': mode,
-                                'policy_digest': digest(catalog.policy(source))}
+             'link_revisions': {**{k: v for k, v in records.items() if not in_scope(k)},
+                                **dict.fromkeys(wanted, record)}}
+    state.pop('profiles', None)
     backup = Path(home) / '.personal-skills-backups' / ('install-' + legacy.stamp())
     moved, created = [], []
     try:
@@ -130,132 +130,27 @@ def activate(repo, source, home, selected, commit, mode, dry_run=False):
         for target, saved in reversed(moved):
             saved.rename(target)
         raise
-    return {'mode': mode, 'commit': commit, 'actions': actions, 'harnesses': selected,
-            'packages': len(catalog.public_packages(source)), 'pending': catalog.audit(source)['pending']}
+    return report
 
 
-def install(repo, home, selected, dry_run=False, use_checkout=False):
-    repo, home = Path(repo).resolve(), Path(home).resolve()
-    if use_checkout:
-        return activate(repo, repo, home, selected, git(repo, 'rev-parse', 'HEAD').strip(), 'development', dry_run)
-    commit = distribution_commit(repo)
-    # Inspect in an isolated temporary worktree; never touch authoring state.
+def install(repo, home, selected, dry_run=False, *, skills=None, commit=None):
+    commit = commit or revision(repo)
     release = home / '.personal-skills/releases' / commit
     if release.exists():
-        if git(release, 'rev-parse', 'HEAD').strip() != commit or git(release, 'status', '--porcelain', '--untracked-files=all').strip():
-            raise Problem(f'Installed release was modified; preserve and reconcile it: {release}')
-        return activate(repo, release, home, selected, commit, 'distribution', dry_run)
+        verify_release(release, commit)
+        return activate(release, home, selected, commit, dry_run, skills=skills)
     if dry_run:
+        # An archive preview avoids even temporary worktree registrations in the shared Git metadata.
         with tempfile.TemporaryDirectory(prefix='skills-install-') as tmp:
-            stage = Path(tmp) / 'release'
-            git(repo, 'worktree', 'add', '--detach', str(stage), commit)
-            try:
-                report = activate(repo, stage, home, selected, commit, 'distribution', True)
-                # Display eventual targets rather than temporary staging paths.
-                for action in report['actions']:
-                    if 'source' in action:
-                        action['source'] = str(release / Path(action['source']).relative_to(stage))
-                return report
-            finally:
-                git(repo, 'worktree', 'remove', '--force', str(stage))
+            stage = Path(tmp)
+            data = git(repo, 'archive', commit, 'skills', 'inventory', binary=True)
+            with tarfile.open(fileobj=io.BytesIO(data)) as archive:
+                archive.extractall(stage, filter='data')
+            return activate(stage, home, selected, commit, True, skills=skills, release=release)
     release.parent.mkdir(parents=True, exist_ok=True)
     git(repo, 'worktree', 'add', '--detach', str(release), commit)
     try:
-        return activate(repo, release, home, selected, commit, 'distribution')
+        return activate(release, home, selected, commit, skills=skills)
     except Exception:
-        # No active links point here after activation rolls back.
         git(repo, 'worktree', 'remove', '--force', str(release))
         raise
-
-
-def classify_link(target, expected):
-    if target.is_symlink():
-        if not target.exists():
-            return 'broken-link'
-        return 'correct' if target.resolve() == expected.resolve() else 'wrong-target'
-    return 'copy' if target.exists() else 'missing-link'
-
-
-def status(repo, home, selected, offline=False):
-    state = journal(home)
-    report = {'schema_version': 1, 'checked_at': datetime.now(timezone.utc).isoformat(),
-              'harnesses': selected, 'freshness': 'unknown' if offline else 'fresh',
-              'findings': [], 'errors': [], 'installed_profiles': state.get('profiles', {})}
-    try:
-        commit = distribution_commit(repo, offline)
-    except Problem as error:
-        report.update(freshness='unknown', errors=[str(error)], exit_code=2)
-        return report
-    report['remote_commit'] = commit
-    mismatch = False
-    with tempfile.TemporaryDirectory(prefix='skills-status-') as tmp:
-        root = Path(tmp) / 'remote'
-        git(repo, 'worktree', 'add', '--detach', str(root), commit)
-        try:
-            if (root / 'inventory/skill-policy.json').is_file():
-                audit = catalog.audit(root)
-                report['errors'].extend(audit['errors'])
-                report['pending'] = audit['pending']
-                expected = catalog.public_packages(root)
-            else:
-                # Allow a diagnostic before the migration is published; installation
-                # still requires an explicit source policy.
-                report['catalog_format'] = 'legacy; migration not yet published'
-                report['pending'] = []
-                expected = {name: root / 'skills' / name for name in legacy.packages(root)}
-                if not expected:
-                    raise Problem('Distribution branch has no skill catalog')
-            report['catalog_digest'] = digest({name: snapshot(path) for name, path in expected.items()})
-            for harness in selected:
-                profile = state.get('profiles', {}).get(harness, {})
-                installed = Path(profile.get('root', state.get('repository', str(repo))))
-                for name, source in expected.items():
-                    local_source = installed / source.relative_to(root)
-                    content = 'matches' if snapshot(local_source) == snapshot(source) else 'missing' if not local_source.exists() else 'different'
-                    for directory in legacy.HARNESS_ROOTS[harness]:
-                        link = classify_link(Path(home) / directory / name, local_source)
-                        report['findings'].append({'skill': name, 'harness': harness, 'path': str(Path(home) / directory / name),
-                                                   'content': content, 'link': link, 'mode': profile.get('mode', 'legacy-development')})
-                        mismatch |= content != 'matches' or link != 'correct'
-                wanted_roots = {f'{r}/{name}' for r in legacy.HARNESS_ROOTS[harness] for name in expected}
-                for rel in state['links']:
-                    if any(rel.startswith(r + '/') for r in legacy.HARNESS_ROOTS[harness]) and rel not in wanted_roots:
-                        if (Path(home) / rel).exists() or (Path(home) / rel).is_symlink():
-                            report['findings'].append({'path': rel, 'link': 'retired-managed-entry', 'harness': harness})
-                            mismatch = True
-            if 'claude' in selected:
-                for rel in state['links']:
-                    if rel.startswith('.claude/commands/') and ((Path(home) / rel).exists() or (Path(home) / rel).is_symlink()):
-                        report['findings'].append({'path': rel, 'link': 'legacy-command', 'remedy': 'skillsctl cleanup --apply'})
-                        mismatch = True
-        except (Problem, OSError) as error:
-            report['errors'].append(str(error))
-            report['freshness'] = 'unknown'
-        finally:
-            git(repo, 'worktree', 'remove', '--force', str(root))
-    report['exit_code'] = 2 if report['freshness'] == 'unknown' else 1 if mismatch or report['errors'] else 0
-    return report
-
-
-def check_local(repo, home, selected):
-    """Check installed links against their recorded source; no remote freshness claim."""
-    state = journal(home)
-    report = {'scope': 'local', 'freshness': 'not-checked', 'findings': [], 'errors': []}
-    for h in selected:
-        profile = state.get('profiles', {}).get(h)
-        if not profile:
-            report['errors'].append(f'{h}: no installation profile; run install-from-repo')
-            continue
-        root = Path(profile['root'])
-        try:
-            catalog.require_valid(root)
-            if profile['mode'] == 'distribution' and (git(root, 'rev-parse', 'HEAD').strip() != profile['commit'] or git(root, 'status', '--porcelain', '--untracked-files=all').strip()):
-                report['errors'].append(f'{h}: installed release changed')
-            for rel, source in desired(root, (h,)).items():
-                link = classify_link(Path(home) / rel, source)
-                if link != 'correct':
-                    report['findings'].append({'path': rel, 'link': link})
-        except (Problem, OSError) as error:
-            report['errors'].append(str(error))
-    report['exit_code'] = 1 if report['errors'] or report['findings'] else 0
-    return report

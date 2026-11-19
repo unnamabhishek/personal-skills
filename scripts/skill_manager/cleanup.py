@@ -59,9 +59,8 @@ def plan(repo, home, selected):
                     for r in legacy.HARNESS_ROOTS[h]:
                         candidate = Path(home) / r / canonical.name
                         if candidate != path and candidate.is_symlink() and (candidate / 'SKILL.md').is_file():
-                            profile = state.get('profiles', {}).get(h, {})
-                            expected = Path(profile.get('root', state.get('repository', repo))) / active[identifier]['path']
-                            if candidate.resolve() == expected.resolve():
+                            expected = state['links'].get(candidate.relative_to(home).as_posix())
+                            if expected and candidate.resolve() == Path(expected).resolve():
                                 replacement = str(candidate)
             owned_unchanged = bool(recorded and path.is_symlink() and
                                    path.resolve() == Path(recorded).resolve())
@@ -92,6 +91,8 @@ def apply(repo, home, selected):
     manifest = {**report, 'id': run_id, 'before_state': state, 'retired': [], 'status': 'in-progress'}
     write_json(backup / 'manifest.json', manifest)
     updated = {**state, 'links': dict(state['links'])}
+    if 'link_revisions' in state:
+        updated['link_revisions'] = dict(state['link_revisions'])
     moved = []
     try:
         for row in eligible:
@@ -103,6 +104,8 @@ def apply(repo, home, selected):
             path.rename(saved)
             moved.append((path, saved))
             updated['links'].pop(row['path'], None)
+            if 'link_revisions' in updated:
+                updated['link_revisions'].pop(row['path'], None)
             manifest['retired'].append(row)
             write_json(backup / 'manifest.json', manifest)
         write_json(Path(home) / '.personal-skills/install-state.json', updated)

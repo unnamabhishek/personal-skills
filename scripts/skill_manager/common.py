@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import base64
 from contextlib import contextmanager
+import difflib
 import fcntl
 import hashlib
 import json
@@ -12,6 +13,16 @@ import subprocess
 import tempfile
 import re
 from urllib.parse import urlsplit
+
+
+SECRET_PATTERNS = {
+    "AWS access key": re.compile(rb"AKIA[0-9A-Z]{16}"),
+    "private key": re.compile(rb"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+    "OpenAI-style key": re.compile(rb"sk-[A-Za-z0-9_-]{32,}"),
+    "Anthropic key": re.compile(rb"sk-ant-[A-Za-z0-9_-]{20,}"),
+    "GitHub token": re.compile(rb"(?:ghp_[A-Za-z0-9]{36}|github_pat_[A-Za-z0-9_]{40,})"),
+    "Slack token": re.compile(rb"xox[baprs]-[A-Za-z0-9-]{20,}"),
+}
 
 
 class Problem(ValueError):
@@ -69,10 +80,39 @@ def git(repo, *args, check=True, binary=False, input=None):
     return result.stdout if check else result
 
 
-def ref_name(value):
-    if not value or value.startswith('-') or git(Path.cwd(), 'check-ref-format', '--branch', value, check=False).returncode:
-        raise Problem(f'Invalid branch/ref name: {value}')
-    return value
+def revision(repo, ref='HEAD'):
+    return git(repo, 'rev-parse', '--verify', '--end-of-options', ref + '^{commit}').strip()
+
+
+def committed_json(repo, commit, path, default=None):
+    result = git(repo, 'show', f'{commit}:{path}', check=False)
+    if result.returncode == 0:
+        return json.loads(result.stdout)
+    if default is not None:
+        return default
+    raise Problem(f'{commit[:12]} has no {path}')
+
+
+def text_patch(old, new, old_path, new_path, *, include_patch=True):
+    """Describe a text change without exposing binary data or recognized credentials."""
+    before = base64.b64decode(old['data']) if old else b''
+    after = base64.b64decode(new['data']) if new else b''
+    if before == after:
+        return {}
+    if any(pattern.search(data) for pattern in SECRET_PATTERNS.values() for data in (before, after)):
+        return {'detail': 'Text diff withheld because a credential pattern matched'}
+    if b'\0' in before or b'\0' in after:
+        return {'detail': 'Binary files differ'}
+    try:
+        old_text, new_text = before.decode(), after.decode()
+    except UnicodeError:
+        return {'detail': 'Binary files differ'}
+    if not include_patch:
+        return {}
+    lines = difflib.unified_diff(old_text.splitlines(keepends=True), new_text.splitlines(keepends=True),
+                                 old_path if old else '/dev/null', new_path if new else '/dev/null')
+    return {'patch': ''.join(line if line.endswith('\n') else line + '\n\\ No newline at end of file\n'
+                             for line in lines)}
 
 
 def snapshot(root):
@@ -126,7 +166,7 @@ def git_files(repo, revision, prefix):
     """Read a package from Git without running hooks, checkout filters, or scripts."""
     relative(prefix)
     rows = git(repo, 'ls-tree', '-r', '-z', revision, '--', prefix, binary=True).split(b'\0')
-    files = {}
+    objects = []
     for row in rows:
         if not row:
             continue
@@ -137,8 +177,22 @@ def git_files(repo, revision, prefix):
         path = raw_path.decode()
         name = path[len(prefix.rstrip('/')) + 1:]
         relative(name)
-        data = git(repo, 'cat-file', 'blob', oid, binary=True)
-        files[name] = {'mode': mode, 'data': base64.b64encode(data).decode()}
+        objects.append((name, mode, oid))
+    if not objects:
+        return {}
+    data = git(repo, 'cat-file', '--batch', binary=True,
+               input=''.join(oid + '\n' for _, _, oid in objects).encode())
+    files = {}
+    offset = 0
+    for name, mode, oid in objects:
+        end = data.index(b'\n', offset)
+        header = data[offset:end].split()
+        if len(header) != 3 or header[:2] != [oid.encode(), b'blob']:
+            raise Problem(f'Could not read Git blob: {name}')
+        offset = end + 1
+        size = int(header[2])
+        files[name] = {'mode': mode, 'data': base64.b64encode(data[offset:offset + size]).decode()}
+        offset += size + 1
     return files
 
 

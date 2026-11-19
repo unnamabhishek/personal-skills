@@ -6,6 +6,156 @@
       "baseline_digest": "12402b75a2845d1d48cf453650d1e0fcf93290f6f66b7390419c79f152ee216f",
       "imported_commit": "831619d9a5ddbce077f3433edd88d78d62c5c042",
       "policy_digest": "579d3255fbfeafeb52e5920b055c53118caf46b43c0953706320788595a7c2da"
+    },
+    "api-and-interface-design:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "30b45fac22bf80b89940e60549a14da3ced2e2b82031f9500223a7a7eb2e063d",
+      "policy_digest": "5e3f86cd08fb0b36f4fed322da0b8f3e88e7db38503330321ef49c189b0790bf",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "browser-testing-with-devtools:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "805461b3e6e46709c6bcd4444945f69aef2651c7a858bbd0143d6127d5bcf2c0",
+      "policy_digest": "d77b79ecdad1b8dea85f79f7e57d8f9897fca62b10ace20d1228b28792c69b96",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "ci-cd-and-automation:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "5a77ca75d4a158f7f05795c1ccf9ba844acc5b15dd90408ecbd45a7c5ad55b60",
+      "policy_digest": "1b9e6df80cc5c475e03627715735c5c631ab439b9d08b103167e24d403811365",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "code-review-and-quality:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "49e9227b08df8edc8b501341f29d882314d35f4d80bb7d2cebba71b76ea2876a",
+      "policy_digest": "9a4d57db0446a54a7e5205499a332d7782d104c88b1870018ef0d3e125bfbb64",
+      "imported_commit": null
+    },
+    "code-simplification:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "7ab861ef738d7e73221fba28adc3f28b8f16008911d9161fa8060cdcd801ec7b",
+      "policy_digest": "bc5acb68d9e152a1e8d648b77497b1371b6b12e41da72750661d12c335161714",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "constraint-driven-development:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "78950bba62f84aa2b08c6821f1d4405329e5c4d03d8a53f1cd6547910d39839c",
+      "policy_digest": "5125d24820669d3ae54213bc1f92b8fe1459762f592263942e2289d949a8c303",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "context-engineering:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "d9dbc7955bf07c91953c490b6388ab08f1ad50397690cdde68fc1ba9653ca4f1",
+      "policy_digest": "d68576faef9276d3412b81fd5e09f9b7f9ecbdf3065a40ba450e8c44d29665f3",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "debugging-and-error-recovery:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "316645d9962496ca1311d4ab6c38d42d6c75415312fa95b5f3e82174902ed824",
+      "policy_digest": "aa1c5bf771b3e49cb40ce72009ce08ef4dd96a2e7b98b0c05d4794bd25c99d95",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "deprecation-and-migration:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "a19dde9779842d6b7b70179a9203ef9df0b5814b376647b88968050c72eed972",
+      "policy_digest": "354515e80ab1ee4ce8f8cbbb170ca29f0e7c84a0afde37cf7052429af583070e",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "documentation-and-adrs:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "abf6e0f0535c7e9632f332af1e51e5bd86106bba92cb58a64b7a2e6499d47828",
+      "policy_digest": "6e618ab490d3f90366d47ebac6e277f164d4073e9dc1b4655daf92155a9fc07d",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "doubt-driven-development:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "daeb496c5136ad06ca14cfa927d5afc53fd9d0d661418deda666eefc1a2c8f8c",
+      "policy_digest": "f03df7444528d98c6bb71632724d98d787af1a94479d690394eb5730f50c5e3b",
+      "imported_commit": null
+    },
+    "frontend-ui-engineering:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "19a428f68cfbe41f502eebc9cbd8aec9f272b01809e36df5b284fc77e32b0517",
+      "policy_digest": "64952d0fd3d85bb5884bbafe08b30c11b88546b9138c89ee7bb80151ca67b31a",
+      "imported_commit": null
+    },
+    "git-workflow-and-versioning:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "c4bf0c22950a03af80618e73abf5efd5e6ba80ad277df8d49429768d19fd6225",
+      "policy_digest": "4d64bb131fe27f919d8d7655f5764b6c3a6534a7e37c0f01fde2492df6f68b52",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "idea-refine:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "4bdd078c53c7eb9b3b2fd52a0c2d0918fe49b70c4996fd6e5a137366893c3e4b",
+      "policy_digest": "29ceb717fcab7158484e7791d06c21ae930a55cf37ea567f23335a25524832f4",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "incremental-implementation:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "f0398024962e6a1672775e8716676dab7de18aa4cddecdcff2903c6090453630",
+      "policy_digest": "166d12ac1694904f4e7dac3f7c872cdffe33b98ffe10d40ee8f0ce13b17936c5",
+      "imported_commit": null
+    },
+    "interview-me:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "c7cb5c2d2f8d565ac214c87c4c0ae3df1e59b6e599b9c055b7df717e80fc8151",
+      "policy_digest": "70716bc2b2773fc74068a1fcc650f9ab9b17dbaee1586efb0985263560e90a58",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "observability-and-instrumentation:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "9c4f81cbf7fa87dfd77725a94368102245e746cfd57b66f2e3964f2f018f7eb7",
+      "policy_digest": "89faa0c30ea77f8b71b2f9412e2003ef156c3cda763326a6738270697a223a81",
+      "imported_commit": null
+    },
+    "performance-optimization:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "82d89b96bd93b4f574e77562cfda92cfdac7d047ebbad7377cc3d1a14f3f4493",
+      "policy_digest": "b683712c3c64157ce9c955e47e29873fc7a2b7b99ba0c522c44ecf3e41adfa49",
+      "imported_commit": null
+    },
+    "planning-and-task-breakdown:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "deb2d6282b1246c76ba37b498ba8e1f7b80a18eb27a0c2ac7abc1e87e42c2bd1",
+      "policy_digest": "adbe4456da044b3f3e7b0f7ec002909a3bcc6d4f906bf95a21c447fb1c5ad69b",
+      "imported_commit": null
+    },
+    "security-and-hardening:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "7838daf7063335944dcfd1f96e2bd5c20ee84918ebc30bcb682346042990dc76",
+      "policy_digest": "8da1a34b528e22850ba8f49907f0d2c44fa28b6f741eae76101f012d24bea675",
+      "imported_commit": null
+    },
+    "shipping-and-launch:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "cf2dfa961b079b2fdfe84b592f5fbd7cd650777f84bf93ae8f581eae0dcd0cbb",
+      "policy_digest": "edf7836f8988962a8a71acc3898cff757153b3fce7161339148d1450835df5f1",
+      "imported_commit": null
+    },
+    "source-driven-development:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "4cab387334fbeff2629890447512da6414294c1fc1a706da9dc0e2af9b5a958c",
+      "policy_digest": "3b6154b43c4d0ab2ac4e3f5c788460c7dfe44913c5eded1ced887790c196736e",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "spec-driven-development:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "93ca6cf97c9bb87e84f9aec13b994f98c65b61fc030e129641d3c9ac0c5ca3ec",
+      "policy_digest": "22937fec6cd2897bad728d27943a6539a677959fa186a91c5f81ba4db57d6ef4",
+      "imported_commit": "39b723ceebf81474d0557c1fecd01eddab585563"
+    },
+    "test-driven-development:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "b13c5b7cd540efd14ece588bcc5632fb22b1d62b841a22a02785905e984aa968",
+      "policy_digest": "faa3141673c56a3d4390ef8f2088b068820f351063aab8b1e043c4b05e18e716",
+      "imported_commit": null
+    },
+    "using-agent-skills:original": {
+      "baseline_commit": "39b723ceebf81474d0557c1fecd01eddab585563",
+      "baseline_digest": "87d85c626d2d2605482ad740a0240e6ba4455f4e5c1a8f09c18ebb2a0392f7f7",
+      "policy_digest": "24abf53ef3cbf79c3fa34af63f03e6293024a502a7aa6c93841bb749c9c3c792",
+      "imported_commit": null
     }
   }
 }

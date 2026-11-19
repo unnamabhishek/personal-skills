@@ -34,7 +34,10 @@ UniqueLoader.add_constructor(yaml.resolver.BaseResolver.DEFAULT_MAPPING_TAG, map
 
 
 def frontmatter(path):
-    text = Path(path).read_text()
+    return parse_frontmatter(Path(path).read_text(), path)
+
+
+def parse_frontmatter(text, path):
     match = re.match(r'\A---\r?\n(.*?)\r?\n---(?:\r?\n|$)', text, re.S)
     if not match:
         raise Problem(f'Missing YAML frontmatter: {path}')
@@ -206,42 +209,6 @@ def public_packages(repo):
             raise Problem(f'{identifier}: contains nested skill entry points; curate before installation')
         result[name] = path
     return result
-
-
-def register(repo, identifier, origin, maintenance, maintainer, capability, source=None, pending=False):
-    """Admit an existing canonical package; never infer its source from the name."""
-    from .common import write_json
-    relative(identifier)
-    path = inside(repo, 'skills/' + identifier)
-    if not (path / 'SKILL.md').is_file():
-        raise Problem('Create/import the canonical package before registering it')
-    data = policy(repo)
-    previous = json.loads(json.dumps(data))
-    existing = next((e for e in data['skills'] if e['id'] == identifier), None)
-    if existing and existing.get('status', 'active') == 'active':
-        raise Problem('Skill is already active; edit source policy deliberately or use set-maintenance')
-    entry = {'id': identifier, 'path': 'skills/' + identifier, 'origin': origin, 'maintenance': maintenance,
-             'maintainer': maintainer, 'capability': capability, 'role': 'workflow',
-             'status': 'pending' if pending else 'active'}
-    if origin == 'community-origin':
-        if not source:
-            raise Problem('Community-origin registration requires source URL and skill path')
-        entry['upstreams'] = [source]
-        entry['normalization'] = 'agent-skills-v1'
-    else:
-        entry['source'] = {'repository': '.', 'skill_path': entry['path']}
-    errors = source_errors(entry)
-    if errors:
-        raise Problem('; '.join(errors))
-    data['skills'] = sorted([e for e in data['skills'] if e['id'] != identifier] + [entry], key=lambda e: e['id'])
-    target = Path(repo) / 'inventory/skill-policy.json'
-    write_json(target, data)
-    try:
-        require_valid(repo)
-    except Exception:
-        write_json(target, previous)
-        raise
-    return entry
 
 
 def discovery_links(repo):

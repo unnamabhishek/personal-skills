@@ -2,6 +2,26 @@
   "version": 1,
   "skills": [
     {
+      "id": "api-and-interface-design",
+      "path": "skills/api-and-interface-design",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "api-and-interface-design",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/api-and-interface-design",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
       "id": "autobrowse",
       "path": "skills/autobrowse",
       "capability": "autobrowse",
@@ -25,6 +45,26 @@
       "normalization": "agent-skills-v1"
     },
     {
+      "id": "browser-testing-with-devtools",
+      "path": "skills/browser-testing-with-devtools",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "browser-testing-with-devtools",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/browser-testing-with-devtools",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
       "id": "build-review-interface",
       "path": "skills/build-review-interface",
       "capability": "build-review-interface",
@@ -36,6 +76,26 @@
       "migration_notes": [
         "Historical source needs verification; no origin is inferred from local installation."
       ]
+    },
+    {
+      "id": "ci-cd-and-automation",
+      "path": "skills/ci-cd-and-automation",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "ci-cd-and-automation",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/ci-cd-and-automation",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
     },
     {
       "id": "code-qa",
@@ -55,6 +115,46 @@
       }
     },
     {
+      "id": "code-review-and-quality",
+      "path": "skills/code-review-and-quality",
+      "origin": "community-origin",
+      "maintenance": "self-maintained",
+      "maintainer": "repository-maintainers",
+      "capability": "code-review-and-quality",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/code-review-and-quality",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
+      "id": "code-simplification",
+      "path": "skills/code-simplification",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "code-simplification",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/code-simplification",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
       "id": "code-style",
       "path": "skills/code-style",
       "capability": "code-style",
@@ -72,6 +172,46 @@
         "skill_path": "skills/code-style"
       },
       "original_instruction_sha256": "24ac7be7c0fd6b92742f1c5b4eec770aa177e95a04d04af9bab3d08994941228"
+    },
+    {
+      "id": "constraint-driven-development",
+      "path": "skills/constraint-driven-development",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "constraint-driven-development",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/constraint-driven-development",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
+      "id": "context-engineering",
+      "path": "skills/context-engineering",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "context-engineering",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/context-engineering",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
     },
     {
       "id": "create-plan",
@@ -124,6 +264,26 @@
       ]
     },
     {
+      "id": "debugging-and-error-recovery",
+      "path": "skills/debugging-and-error-recovery",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "debugging-and-error-recovery",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/debugging-and-error-recovery",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
       "id": "deepeval",
       "path": "skills/deepeval",
       "capability": "deepeval",
@@ -141,6 +301,66 @@
           "repository_url": "https://github.com/confident-ai/deepeval",
           "skill_path": "skills/deepeval",
           "ref": "HEAD",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
+      "id": "deprecation-and-migration",
+      "path": "skills/deprecation-and-migration",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "deprecation-and-migration",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/deprecation-and-migration",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
+      "id": "documentation-and-adrs",
+      "path": "skills/documentation-and-adrs",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "documentation-and-adrs",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/documentation-and-adrs",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
+      "id": "doubt-driven-development",
+      "path": "skills/doubt-driven-development",
+      "origin": "community-origin",
+      "maintenance": "self-maintained",
+      "maintainer": "repository-maintainers",
+      "capability": "doubt-driven-development",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/doubt-driven-development",
+          "ref": "main",
           "updates": "enabled"
         }
       ],
@@ -312,6 +532,26 @@
       "normalization": "agent-skills-v1"
     },
     {
+      "id": "frontend-ui-engineering",
+      "path": "skills/frontend-ui-engineering",
+      "origin": "community-origin",
+      "maintenance": "self-maintained",
+      "maintainer": "repository-maintainers",
+      "capability": "frontend-ui-engineering",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/frontend-ui-engineering",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
       "id": "generate-synthetic-data",
       "path": "skills/generate-synthetic-data",
       "capability": "generate-synthetic-data",
@@ -323,6 +563,66 @@
       "migration_notes": [
         "Historical source needs verification; no origin is inferred from local installation."
       ]
+    },
+    {
+      "id": "git-workflow-and-versioning",
+      "path": "skills/git-workflow-and-versioning",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "git-workflow-and-versioning",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/git-workflow-and-versioning",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
+      "id": "idea-refine",
+      "path": "skills/idea-refine",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "idea-refine",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/idea-refine",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
+      "id": "incremental-implementation",
+      "path": "skills/incremental-implementation",
+      "origin": "community-origin",
+      "maintenance": "self-maintained",
+      "maintainer": "repository-maintainers",
+      "capability": "incremental-implementation",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/incremental-implementation",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
     },
     {
       "id": "interaction-catalog",
@@ -340,6 +640,26 @@
         "repository": ".",
         "skill_path": "skills/interaction-catalog"
       }
+    },
+    {
+      "id": "interview-me",
+      "path": "skills/interview-me",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "interview-me",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/interview-me",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
     },
     {
       "id": "langfuse",
@@ -368,6 +688,26 @@
       ]
     },
     {
+      "id": "observability-and-instrumentation",
+      "path": "skills/observability-and-instrumentation",
+      "origin": "community-origin",
+      "maintenance": "self-maintained",
+      "maintainer": "repository-maintainers",
+      "capability": "observability-and-instrumentation",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/observability-and-instrumentation",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
       "id": "otel-genai-tracing",
       "path": "skills/otel-genai-tracing",
       "capability": "otel-genai-tracing",
@@ -379,6 +719,66 @@
       "migration_notes": [
         "Historical source needs verification; no origin is inferred from local installation."
       ]
+    },
+    {
+      "id": "performance-optimization",
+      "path": "skills/performance-optimization",
+      "origin": "community-origin",
+      "maintenance": "self-maintained",
+      "maintainer": "repository-maintainers",
+      "capability": "performance-optimization",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/performance-optimization",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
+      "id": "planning-and-task-breakdown",
+      "path": "skills/planning-and-task-breakdown",
+      "origin": "community-origin",
+      "maintenance": "self-maintained",
+      "maintainer": "repository-maintainers",
+      "capability": "planning-and-task-breakdown",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/planning-and-task-breakdown",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
+      "id": "security-and-hardening",
+      "path": "skills/security-and-hardening",
+      "origin": "community-origin",
+      "maintenance": "self-maintained",
+      "maintainer": "repository-maintainers",
+      "capability": "security-and-hardening",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/security-and-hardening",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
     },
     {
       "id": "self-hosted-setup",
@@ -394,6 +794,26 @@
       ]
     },
     {
+      "id": "shipping-and-launch",
+      "path": "skills/shipping-and-launch",
+      "origin": "community-origin",
+      "maintenance": "self-maintained",
+      "maintainer": "repository-maintainers",
+      "capability": "shipping-and-launch",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/shipping-and-launch",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
       "id": "shl-brand",
       "path": "skills/shl-brand",
       "capability": "shl-brand",
@@ -407,6 +827,46 @@
       ]
     },
     {
+      "id": "source-driven-development",
+      "path": "skills/source-driven-development",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "source-driven-development",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/source-driven-development",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
+      "id": "spec-driven-development",
+      "path": "skills/spec-driven-development",
+      "origin": "community-origin",
+      "maintenance": "community-maintained",
+      "maintainer": "addyosmani",
+      "capability": "spec-driven-development",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/spec-driven-development",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
+    },
+    {
       "id": "team-onboarding",
       "path": "skills/team-onboarding",
       "capability": "team-onboarding",
@@ -418,6 +878,26 @@
       "migration_notes": [
         "Historical source needs verification; no origin is inferred from local installation."
       ]
+    },
+    {
+      "id": "test-driven-development",
+      "path": "skills/test-driven-development",
+      "origin": "community-origin",
+      "maintenance": "self-maintained",
+      "maintainer": "repository-maintainers",
+      "capability": "test-driven-development",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/test-driven-development",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
     },
     {
       "id": "total-recall",
@@ -649,6 +1129,26 @@
       "migration_notes": [
         "Historical source needs verification; no origin is inferred from local installation."
       ]
+    },
+    {
+      "id": "using-agent-skills",
+      "path": "skills/using-agent-skills",
+      "origin": "community-origin",
+      "maintenance": "self-maintained",
+      "maintainer": "repository-maintainers",
+      "capability": "using-agent-skills",
+      "role": "workflow",
+      "status": "active",
+      "upstreams": [
+        {
+          "id": "original",
+          "repository_url": "https://github.com/addyosmani/agent-skills",
+          "skill_path": "skills/using-agent-skills",
+          "ref": "main",
+          "updates": "enabled"
+        }
+      ],
+      "normalization": "agent-skills-v1"
     },
     {
       "id": "validate-evaluator",
